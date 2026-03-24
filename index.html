@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SpendWise - Digital Wireframing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-light: #f5f5f0;
+            --accent: #FF6B35;
+            --accent2: #00D4AA;
+            --accent3: #7B61FF;
+            --red: #FF3B3B;
+            --text-dark: #0a0a0a;
+            --text-light: #f5f5f0;
+        }
+
+        html, body {
+            overflow: hidden;
+            height: 100%;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            -webkit-text-size-adjust: 100%;
+        }
+
+        .slide-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            height: calc(var(--vh, 1vh) * 100);
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(100%);
+            transition: all 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+            padding: clamp(20px, 4vw, 60px);
+            padding-right: clamp(40px, 5vw, 80px);
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0);
+            z-index: 10;
+        }
+
+        .slide.prev {
+            opacity: 0;
+            transform: translateY(-100%);
+        }
+
+        .slide.next {
+            opacity: 0;
+            transform: translateY(100%);
+        }
+
+        .slide-1 { background: #0a0a0a; }
+        .slide-2 { background: #1a1a2e; }
+        .slide-3 { background: #f5f5f0; }
+        .slide-4 { background: #0a0a0a; }
+        .slide-5 { background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%); }
+        .slide-6 { background: #f5f5f0; }
+        .slide-7 { background: #0a0a0a; }
+        .slide-8 { background: linear-gradient(135deg, #FF6B35 0%, #ff8f65 100%); }
+        .slide-9 { background: #f5f5f0; }
+        .slide-10 { background: #0a0a0a; }
+        .slide-11 { background: linear-gradient(135deg, #00D4AA 0%, #7B61FF 100%); }
+        .slide-12 { background: #f5f5f0; }
+        .slide-13 { background: #1a1a2e; }
+        .slide-14 { background: #f5f5f0; }
+        .slide-15 { background: #0a0a0a; }
+        .slide-16 { background: linear-gradient(135deg, #FF6B35 0%, #7B61FF 100%); }
+        .slide-17 { background: #0a0a0a; }
+        .slide-18 { background: #0a0a0a; }
+        .slide-19 { background: #0a0a0a; }
+
+        .slide-content {
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .slide-number {
+            position: absolute;
+            top: clamp(15px, 2vw, 30px);
+            left: clamp(20px, 3vw, 40px);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(10px, 1.2vw, 14px);
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.4;
+            z-index: 20;
+        }
+
+        .light-text { color: var(--text-light); }
+        .dark-text { color: var(--text-dark); }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -3px;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -2px;
+        }
+
+        h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        p {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .mega-title {
+            font-size: clamp(32px, 7vw, 110px);
+        }
+
+        .large-title {
+            font-size: clamp(26px, 4.5vw, 72px);
+        }
+
+        .medium-title {
+            font-size: clamp(22px, 3vw, 48px);
+        }
+
+        .body-text {
+            font-size: clamp(13px, 1.5vw, 20px);
+            opacity: 0.8;
+        }
+
+        .small-text {
+            font-size: clamp(11px, 1vw, 15px);
+            opacity: 0.6;
+        }
+
+        .accent-text { color: var(--accent); }
+        .accent2-text { color: var(--accent2); }
+        .accent3-text { color: var(--accent3); }
+        .red-text { color: var(--red); }
+
+        .tag {
+            display: inline-block;
+            padding: clamp(5px, 0.8vw, 8px) clamp(12px, 1.5vw, 20px);
+            border-radius: 50px;
+            font-size: clamp(9px, 1vw, 12px);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: clamp(12px, 2vw, 24px);
+        }
+
+        .tag-outline-light {
+            border: 1px solid rgba(255,255,255,0.3);
+            color: rgba(255,255,255,0.7);
+        }
+
+        .tag-outline-dark {
+            border: 1px solid rgba(0,0,0,0.3);
+            color: rgba(0,0,0,0.7);
+        }
+
+        .tag-filled {
+            background: var(--accent);
+            color: white;
+        }
+
+        .divider {
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: clamp(12px, 2vw, 24px) 0;
+            border-radius: 2px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(20px, 4vw, 60px);
+            align-items: center;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(12px, 2vw, 30px);
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: clamp(10px, 1.5vw, 24px);
+        }
+
+        /* Phone Mockup */
+        .phone-mockup {
+            width: clamp(160px, 20vw, 260px);
+            height: clamp(320px, 40vw, 520px);
+            background: #1a1a1a;
+            border-radius: clamp(20px, 3vw, 40px);
+            border: 3px solid #333;
+            position: relative;
+            overflow: hidden;
+            margin: 0 auto;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+        }
+
+        .phone-mockup-light {
+            background: #ffffff;
+            border-color: #ddd;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.15);
+        }
+
+        .phone-notch {
+            width: clamp(60px, 10vw, 120px);
+            height: clamp(14px, 2vw, 28px);
+            background: inherit;
+            border-radius: 0 0 20px 20px;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+        }
+
+        .phone-screen {
+            padding: clamp(25px, 3vw, 40px) clamp(12px, 1.5vw, 20px) clamp(12px, 1.5vw, 20px);
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .phone-screen .app-header {
+            font-size: clamp(8px, 1vw, 11px);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: clamp(8px, 1.2vw, 15px);
+        }
+
+        .phone-screen .balance-display {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(22px, 3vw, 36px);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .phone-screen .balance-label {
+            font-size: clamp(8px, 0.9vw, 11px);
+            opacity: 0.5;
+            margin-bottom: clamp(10px, 1.5vw, 20px);
+        }
+
+        .phone-screen .spend-bar {
+            height: clamp(5px, 0.7vw, 8px);
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .phone-screen .spend-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1.5s ease;
+        }
+
+        .phone-screen .spend-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: clamp(6px, 0.8vw, 10px) 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            font-size: clamp(9px, 1vw, 12px);
+        }
+
+        .phone-screen .spend-item-light {
+            border-bottom-color: rgba(0,0,0,0.06);
+        }
+
+        .phone-screen .spend-icon {
+            width: clamp(22px, 2.5vw, 32px);
+            height: clamp(22px, 2.5vw, 32px);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(12px, 1.3vw, 16px);
+            margin-right: clamp(6px, 0.8vw, 10px);
+        }
+
+        .phone-screen .warning-banner {
+            background: rgba(255,59,59,0.15);
+            border: 1px solid rgba(255,59,59,0.3);
+            border-radius: 10px;
+            padding: clamp(8px, 1vw, 12px);
+            margin: clamp(8px, 1vw, 12px) 0;
+            font-size: clamp(8px, 0.9vw, 11px);
+            color: #FF3B3B;
+        }
+
+        .phone-screen .motivate-banner {
+            background: rgba(0,212,170,0.15);
+            border: 1px solid rgba(0,212,170,0.3);
+            border-radius: 10px;
+            padding: clamp(8px, 1vw, 12px);
+            margin: clamp(8px, 1vw, 12px) 0;
+            font-size: clamp(8px, 0.9vw, 11px);
+            color: #00D4AA;
+        }
+
+        /* Stat Cards */
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: clamp(12px, 1.5vw, 20px);
+            padding: clamp(16px, 2.5vw, 30px);
+            text-align: center;
+        }
+
+        .stat-card-light {
+            background: rgba(0,0,0,0.03);
+            border-color: rgba(0,0,0,0.08);
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: clamp(10px, 1vw, 13px);
+            opacity: 0.5;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Feature Cards */
+        .feature-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: clamp(10px, 1.2vw, 16px);
+            padding: clamp(16px, 2vw, 28px);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .feature-card-light {
+            background: white;
+            border-color: rgba(0,0,0,0.08);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        .feature-icon {
+            width: clamp(32px, 3.5vw, 48px);
+            height: clamp(32px, 3.5vw, 48px);
+            border-radius: clamp(8px, 1vw, 14px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(16px, 1.8vw, 22px);
+            margin-bottom: clamp(8px, 1.2vw, 16px);
+        }
+
+        .feature-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(13px, 1.4vw, 18px);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .feature-desc {
+            font-size: clamp(10px, 1vw, 13px);
+            opacity: 0.6;
+            line-height: 1.6;
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            opacity: 0.04;
+            font-size: clamp(100px, 20vw, 300px);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .float-rupee {
+            top: 10%;
+            right: 5%;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.12;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Navigation Dots */
+        .nav-dots {
+            position: fixed;
+            right: clamp(10px, 2vw, 30px);
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(4px, 0.6vw, 8px);
+        }
+
+        .nav-dot {
+            width: clamp(6px, 0.8vw, 10px);
+            height: clamp(6px, 0.8vw, 10px);
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: none;
+            padding: 0;
+        }
+
+        .nav-dot.active {
+            background: var(--accent);
+            height: clamp(18px, 2.5vw, 30px);
+            border-radius: 5px;
+        }
+
+        .nav-dot:hover {
+            background: rgba(255,255,255,0.5);
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--accent);
+            z-index: 100;
+            transition: width 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            bottom: clamp(15px, 2.5vw, 30px);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            animation: bounce 2s infinite;
+            transition: opacity 0.4s;
+        }
+
+        .scroll-indicator span {
+            font-size: clamp(8px, 1vw, 11px);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            font-weight: 500;
+        }
+
+        .scroll-arrow {
+            width: clamp(14px, 1.5vw, 20px);
+            height: clamp(14px, 1.5vw, 20px);
+            border-right: 2px solid rgba(255,255,255,0.4);
+            border-bottom: 2px solid rgba(255,255,255,0.4);
+            transform: rotate(45deg);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Animations */
+        .animate-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide.active .animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.1s !important; }
+        .delay-2 { transition-delay: 0.2s !important; }
+        .delay-3 { transition-delay: 0.3s !important; }
+        .delay-4 { transition-delay: 0.4s !important; }
+        .delay-5 { transition-delay: 0.5s !important; }
+        .delay-6 { transition-delay: 0.6s !important; }
+        .delay-7 { transition-delay: 0.7s !important; }
+        .delay-8 { transition-delay: 0.8s !important; }
+        .delay-9 { transition-delay: 0.9s !important; }
+
+        .animate-scale {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide.active .animate-scale {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .animate-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide.active .animate-left {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .animate-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide.active .animate-right {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .animate-rotate {
+            opacity: 0;
+            transform: rotate(-10deg) scale(0.8);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide.active .animate-rotate {
+            opacity: 1;
+            transform: rotate(0) scale(1);
+        }
+
+        /* Chart Bars */
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: clamp(4px, 0.6vw, 8px);
+            height: clamp(60px, 10vw, 120px);
+            margin: clamp(10px, 1.5vw, 20px) 0;
+        }
+
+        .chart-bar {
+            flex: 1;
+            border-radius: 4px 4px 0 0;
+            transition: height 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+            min-width: 12px;
+        }
+
+        /* Comparison */
+        .comparison-box {
+            border-radius: clamp(12px, 1.5vw, 20px);
+            padding: clamp(20px, 3vw, 40px);
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: flex;
+            gap: clamp(20px, 3vw, 50px);
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-avatar {
+            width: clamp(50px, 7vw, 90px);
+            height: clamp(50px, 7vw, 90px);
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(18px, 2.5vw, 32px);
+            font-weight: 700;
+            color: white;
+            margin: 0 auto clamp(8px, 1vw, 14px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .team-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(13px, 1.5vw, 20px);
+            font-weight: 600;
+            color: white;
+        }
+
+        /* Highlight box */
+        .highlight-box {
+            background: rgba(255,107,53,0.08);
+            border-left: 3px solid var(--accent);
+            padding: clamp(12px, 1.5vw, 20px) clamp(14px, 1.8vw, 24px);
+            border-radius: 0 12px 12px 0;
+            margin: clamp(12px, 1.5vw, 20px) 0;
+        }
+
+        /* Impact */
+        .impact-row {
+            display: flex;
+            gap: clamp(20px, 3vw, 40px);
+            margin: clamp(16px, 2.5vw, 30px) 0;
+            flex-wrap: wrap;
+        }
+
+        .impact-item {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .impact-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(32px, 4.5vw, 56px);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .impact-label {
+            font-size: clamp(11px, 1.1vw, 14px);
+            opacity: 0.5;
+        }
+
+        .emoji-large {
+            font-size: clamp(40px, 6vw, 80px);
+            display: block;
+            margin-bottom: clamp(10px, 1.5vw, 20px);
+        }
+
+        .emoji-row {
+            font-size: clamp(24px, 3vw, 40px);
+            display: flex;
+            gap: clamp(8px, 1.2vw, 16px);
+            margin: clamp(8px, 1.2vw, 16px) 0;
+        }
+
+        /* Feature List */
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: clamp(8px, 1vw, 12px) 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            gap: clamp(8px, 1vw, 12px);
+            font-size: clamp(12px, 1.3vw, 16px);
+        }
+
+        .feature-list li .check {
+            width: clamp(18px, 2vw, 24px);
+            height: clamp(18px, 2vw, 24px);
+            background: var(--accent2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(8px, 1vw, 12px);
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .feature-list-dark li {
+            border-bottom-color: rgba(0,0,0,0.06);
+        }
+
+        /* Circular Progress */
+        .circular-progress {
+            width: clamp(80px, 10vw, 120px);
+            height: clamp(80px, 10vw, 120px);
+            border-radius: 50%;
+            background: conic-gradient(var(--accent) 0deg, var(--accent) 252deg, rgba(255,255,255,0.1) 252deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto clamp(8px, 1.2vw, 16px);
+        }
+
+        .circular-progress-inner {
+            width: 75%;
+            height: 75%;
+            border-radius: 50%;
+            background: #0a0a0a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(18px, 2.2vw, 28px);
+            font-weight: 700;
+            color: white;
+        }
+
+        /* Transition overlay */
+        .transition-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 200;
+            pointer-events: none;
+            display: flex;
+        }
+
+        .transition-strip {
+            flex: 1;
+            background: var(--accent);
+            transform: scaleY(0);
+        }
+
+        .transition-overlay.active .transition-strip {
+            animation: stripTransition 0.9s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+        }
+
+        .transition-overlay.active .transition-strip:nth-child(1) { animation-delay: 0ms; }
+        .transition-overlay.active .transition-strip:nth-child(2) { animation-delay: 40ms; }
+        .transition-overlay.active .transition-strip:nth-child(3) { animation-delay: 80ms; }
+        .transition-overlay.active .transition-strip:nth-child(4) { animation-delay: 120ms; }
+        .transition-overlay.active .transition-strip:nth-child(5) { animation-delay: 160ms; }
+
+        @keyframes stripTransition {
+            0% { transform: scaleY(0); transform-origin: bottom; }
+            45% { transform: scaleY(1); transform-origin: bottom; }
+            55% { transform: scaleY(1); transform-origin: top; }
+            100% { transform: scaleY(0); transform-origin: top; }
+        }
+
+        /* Notification Card */
+        .notif-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: clamp(10px, 1.2vw, 16px);
+            padding: clamp(12px, 1.5vw, 20px);
+            display: flex;
+            gap: clamp(8px, 1.2vw, 14px);
+            align-items: flex-start;
+            margin: clamp(8px, 1vw, 12px) 0;
+        }
+
+        .notif-icon {
+            width: clamp(28px, 3vw, 40px);
+            height: clamp(28px, 3vw, 40px);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(14px, 1.5vw, 20px);
+            flex-shrink: 0;
+        }
+
+        .notif-content h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(12px, 1.2vw, 15px);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .notif-content p {
+            font-size: clamp(10px, 1vw, 13px);
+            opacity: 0.6;
+            line-height: 1.5;
+        }
+
+        /* Spend visualization */
+        .spend-visual {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            max-width: clamp(200px, 30vw, 440px);
+        }
+
+        .spend-block {
+            width: clamp(12px, 1.5vw, 20px);
+            height: clamp(12px, 1.5vw, 20px);
+            border-radius: 3px;
+            background: rgba(255,255,255,0.06);
+        }
+
+        .spend-block.active { background: var(--accent); }
+        .spend-block.warning { background: var(--red); }
+        .spend-block.safe { background: var(--accent2); }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent), var(--accent3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-text-2 {
+            background: linear-gradient(135deg, var(--accent2), var(--accent3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Marquee */
+        .marquee {
+            overflow: hidden;
+            white-space: nowrap;
+            position: absolute;
+            bottom: clamp(40px, 7vw, 80px);
+            left: 0;
+            width: 100%;
+            z-index: 1;
+            opacity: 0.04;
+        }
+
+        .marquee-inner {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(50px, 10vw, 120px);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 20px;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        .pulse { animation: pulse 2s infinite; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .float-anim { animation: float 3s ease-in-out infinite; }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: clamp(16px, 2vw, 24px);
+            padding-left: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid var(--bg-dark);
+        }
+
+        .timeline-item h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(14px, 1.4vw, 18px);
+            font-weight: 600;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .timeline-item p {
+            font-size: clamp(11px, 1vw, 14px);
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* Competitor Table */
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .compare-table th,
+        .compare-table td {
+            padding: clamp(8px, 1.2vw, 14px) clamp(10px, 1.5vw, 18px);
+            text-align: left;
+            font-size: clamp(11px, 1.1vw, 14px);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .compare-table th {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: clamp(10px, 1vw, 12px);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.5;
+        }
+
+        .compare-table .highlight-col {
+            background: rgba(255,107,53,0.06);
+            font-weight: 600;
+        }
+
+        /* Revenue Card */
+        .revenue-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: clamp(16px, 2vw, 24px);
+            text-align: center;
+        }
+
+        .revenue-icon {
+            font-size: clamp(28px, 3vw, 40px);
+            margin-bottom: 10px;
+        }
+
+        .revenue-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(13px, 1.3vw, 16px);
+            font-weight: 600;
+            color: white;
+            margin-bottom: 6px;
+        }
+
+        .revenue-desc {
+            font-size: clamp(10px, 1vw, 13px);
+            color: rgba(255,255,255,0.5);
+            line-height: 1.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .slide { 
+                padding: 20px; 
+                padding-right: 35px;
+                align-items: flex-start;
+                padding-top: 50px;
+            }
+            .grid-2 { grid-template-columns: 1fr; gap: 20px; }
+            .grid-3 { grid-template-columns: 1fr; gap: 12px; }
+            .grid-4 { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .impact-row { flex-direction: column; gap: 16px; }
+            .nav-dots { right: 8px; gap: 4px; }
+            .nav-dot { width: 6px; height: 6px; }
+            .nav-dot.active { height: 18px; }
+            .phone-mockup { width: 180px; height: 360px; }
+            .team-grid { gap: 16px; }
+            .compare-table th, .compare-table td { padding: 6px 8px; font-size: 10px; }
+            .slide-content { max-width: 100%; }
+        }
+
+        @media (max-width: 480px) {
+            .grid-4 { grid-template-columns: 1fr; }
+            .grid-3 { grid-template-columns: 1fr; }
+            .phone-mockup { width: 160px; height: 320px; }
+            h1 { letter-spacing: -1px; }
+            h2 { letter-spacing: -1px; }
+        }
+
+        @media (max-height: 600px) {
+            .slide { padding-top: 15px; padding-bottom: 15px; }
+            .mega-title { font-size: clamp(28px, 5vw, 60px); }
+            .large-title { font-size: clamp(22px, 3.5vw, 50px); }
+        }
+
+        /* Scrollbar hiding for overflow slides */
+        .slide::-webkit-scrollbar { width: 0; }
+        .slide { scrollbar-width: none; }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="transition-overlay" id="transitionOverlay">
+        <div class="transition-strip"></div>
+        <div class="transition-strip"></div>
+        <div class="transition-strip"></div>
+        <div class="transition-strip"></div>
+        <div class="transition-strip"></div>
+    </div>
+
+    <div class="nav-dots" id="navDots"></div>
+
+    <div class="scroll-indicator" id="scrollIndicator">
+        <span>Scroll</span>
+        <div class="scroll-arrow"></div>
+    </div>
+
+    <div class="slide-container" id="slideContainer">
+
+        <!-- SLIDE 1: Title -->
+        <div class="slide slide-1 active" data-slide="0">
+            <div class="floating-element light-text float-rupee">₹</div>
+            <div class="blob" style="width:min(400px,50vw);height:min(400px,50vw);background:var(--accent);top:-10%;right:-5%;"></div>
+            <div class="blob" style="width:min(300px,40vw);height:min(300px,40vw);background:var(--accent3);bottom:-10%;left:-5%;"></div>
+            <div class="marquee">
+                <div class="marquee-inner light-text">SPEND WISE · SAVE MORE · SPEND WISE · SAVE MORE · SPEND WISE · SAVE MORE · </div>
+            </div>
+            <span class="slide-number light-text">01 / 19</span>
+            <div class="slide-content" style="text-align:center;">
+                <div class="animate-in delay-1">
+                    <span class="tag tag-outline-light">Digital Wireframing Project</span>
+                </div>
+                <h1 class="mega-title light-text animate-in delay-2" style="margin-bottom:16px;">
+                    Spend<span class="accent-text">Wise</span>
+                </h1>
+                <p class="body-text light-text animate-in delay-3" style="max-width:600px;margin:0 auto 24px;">
+                    Your Personal Financial Bot That Makes Every Rupee Count
+                </p>
+                <div class="animate-in delay-4">
+                    <div class="emoji-row" style="justify-content:center;">
+                        <span>💸</span><span>📊</span><span>🎯</span><span>💪</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: The Problem - UPI Overspending -->
+        <div class="slide slide-2" data-slide="1">
+            <div class="blob" style="width:min(500px,60vw);height:min(500px,60vw);background:var(--red);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+            <span class="slide-number light-text">02 / 19</span>
+            <div class="slide-content">
+                <div class="grid-2">
+                    <div>
+                        <span class="tag tag-filled animate-in delay-1">The Problem</span>
+                        <h2 class="large-title light-text animate-in delay-2">
+                            UPI Made Spending <span class="red-text">Too Easy.</span>
+                        </h2>
+                        <div class="divider animate-in delay-3"></div>
+                        <p class="body-text light-text animate-in delay-3">
+                            We tap, scan, and pay without thinking. The money leaves silently. No friction. No pain. <strong>No awareness.</strong>
+                        </p>
+                        <div class="highlight-box animate-in delay-4" style="border-left-color:var(--red);background:rgba(255,59,59,0.08);">
+                            <p class="light-text" style="font-size:clamp(12px,1.2vw,15px);opacity:0.9;">
+                                <strong>₹78.5 Lakh Crore</strong> transacted through UPI in 2023-24. Most people have zero clue where their money went.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="animate-scale delay-3" style="text-align:center;">
+                        <span class="emoji-large">😰</span>
+                        <div class="stat-card" style="margin-bottom:clamp(8px,1.2vw,16px);">
+                            <div class="stat-number red-text">73%</div>
+                            <div class="stat-label light-text">Of UPI Users Overspend Monthly</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number accent-text">₹0</div>
+                            <div class="stat-label light-text">Is What Most People Save</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Cash vs UPI Psychology -->
+        <div class="slide slide-3" data-slide="2">
+            <span class="slide-number dark-text">03 / 19</span>
+            <div class="slide-content">
+                <div style="text-align:center;margin-bottom:clamp(16px,3vw,40px);">
+                    <span class="tag tag-outline-dark animate-in delay-1">The Psychology</span>
+                    <h2 class="large-title dark-text animate-in delay-2">
+                        Cash <span class="accent-text">Hurts.</span> UPI <span style="opacity:0.3;">Doesn't.</span>
+                    </h2>
+                </div>
+                <div class="grid-2">
+                    <div class="comparison-box animate-left delay-3" style="background:rgba(0,212,170,0.06);border:2px solid rgba(0,212,170,0.2);">
+                        <span style="font-size:clamp(30px,4vw,50px);">💵</span>
+                        <h3 class="dark-text" style="font-size:clamp(18px,2.2vw,28px);margin:12px 0 8px;">Cash Payment</h3>
+                        <p class="dark-text body-text">
+                            Your brain <strong>registers the loss</strong>. You physically see money leaving. It creates "pain of paying."
+                        </p>
+                        <div class="chart-bars">
+                            <div class="chart-bar" style="height:30%;background:var(--accent2);"></div>
+                            <div class="chart-bar" style="height:45%;background:var(--accent2);"></div>
+                            <div class="chart-bar" style="height:35%;background:var(--accent2);"></div>
+                            <div class="chart-bar" style="height:25%;background:var(--accent2);"></div>
+                            <div class="chart-bar" style="height:40%;background:var(--accent2);"></div>
+                            <div class="chart-bar" style="height:20%;background:var(--accent2);"></div>
+                            <div class="chart-bar" style="height:30%;background:var(--accent2);"></div>
+                        </div>
+                        <p class="small-text dark-text" style="text-align:center;">Controlled spending ✓</p>
+                    </div>
+                    <div class="comparison-box animate-right delay-3" style="background:rgba(255,59,59,0.04);border:2px solid rgba(255,59,59,0.15);">
+                        <span style="font-size:clamp(30px,4vw,50px);">📱</span>
+                        <h3 class="dark-text" style="font-size:clamp(18px,2.2vw,28px);margin:12px 0 8px;">UPI Payment</h3>
+                        <p class="dark-text body-text">
+                            A quick tap and done. No physical loss. Brain <strong>doesn't register pain</strong>. You keep spending.
+                        </p>
+                        <div class="chart-bars">
+                            <div class="chart-bar" style="height:50%;background:var(--red);"></div>
+                            <div class="chart-bar" style="height:70%;background:var(--red);"></div>
+                            <div class="chart-bar" style="height:90%;background:var(--red);"></div>
+                            <div class="chart-bar" style="height:65%;background:var(--red);"></div>
+                            <div class="chart-bar" style="height:85%;background:var(--red);"></div>
+                            <div class="chart-bar" style="height:95%;background:var(--red);"></div>
+                            <div class="chart-bar" style="height:100%;background:var(--red);"></div>
+                        </div>
+                        <p class="small-text dark-text" style="text-align:center;">Reckless overspending ✗</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: The Brutal Truth -->
+        <div class="slide slide-4" data-slide="3">
+            <div class="blob" style="width:min(600px,70vw);height:min(600px,70vw);background:var(--red);top:-20%;right:-15%;"></div>
+            <span class="slide-number light-text">04 / 19</span>
+            <div class="slide-content" style="text-align:center;">
+                <span class="tag tag-filled animate-in delay-1" style="background:var(--red);">Brutal Truth</span>
+                <h1 class="mega-title light-text animate-in delay-2" style="margin-bottom:20px;">
+                    You're <span class="red-text">Bleeding</span><br>Money.
+                </h1>
+                <div class="animate-in delay-3" style="max-width:700px;margin:0 auto;">
+                    <p class="body-text light-text" style="margin-bottom:24px;">
+                        That ₹30 chai. That ₹99 subscription. That ₹250 "quick bite." 
+                        End of month? <strong>₹15,000 gone.</strong>
+                    </p>
+                </div>
+                <div class="impact-row animate-in delay-4" style="justify-content:center;max-width:800px;margin:0 auto;">
+                    <div class="impact-item">
+                        <div class="impact-number red-text">₹847</div>
+                        <div class="impact-label light-text">Daily untracked UPI spend</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-number red-text">25K+</div>
+                        <div class="impact-label light-text">Monthly waste on "small" buys</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-number red-text">3L+</div>
+                        <div class="impact-label light-text">Yearly savings lost</div>
+                    </div>
+                </div>
+                <div class="animate-in delay-5" style="margin-top:24px;">
+                    <div class="spend-visual" style="margin:0 auto;">
+                        <div class="spend-block warning"></div>
+                        <div class="spend-block warning"></div>
+                        <div class="spend-block warning"></div>
+                        <div class="spend-block warning"></div>
+                        <div class="spend-block warning"></div>
+                        <div class="spend-block warning"></div>
+                        <div class="spend-block warning"></div>
+                        <div class="spend-block active"></div>
+                        <div class="spend-block active"></div>
+                        <div class="spend-block active"></div>
+                        <div class="spend-block"></div>
+                        <div class="spend-block"></div>
+                        <div class="spend-block"></div>
+                        <div class="spend-block"></div>
+                        <div class="spend-block"></div>
+                        <div class="spend-block"></div>
+                        <div class="spend-block"></div>
+                        <div class="spend-block"></div>
+                        <div class="spend-block"></div>
+                        <div class="spend-block"></div>
+                    </div>
+                    <p class="small-text light-text" style="margin-top:10px;">
+                        🟥 Overspent &nbsp; 🟧 At limit &nbsp; ⬛ Remaining
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Introducing SpendWise -->
+        <div class="slide slide-5" data-slide="4">
+            <div class="blob" style="width:min(400px,50vw);height:min(400px,50vw);background:var(--accent2);bottom:-10%;right:10%;"></div>
+            <div class="blob" style="width:min(300px,40vw);height:min(300px,40vw);background:var(--accent);top:-8%;left:20%;"></div>
+            <span class="slide-number light-text">05 / 19</span>
+            <div class="slide-content" style="text-align:center;">
+                <span class="tag tag-outline-light animate-in delay-1">The Solution</span>
+                <h1 class="mega-title animate-in delay-2">
+                    <span class="gradient-text">SpendWise</span>
+                </h1>
+                <p class="body-text light-text animate-in delay-3" style="max-width:650px;margin:16px auto 32px;">
+                    A personal financial bot that brings the <strong>"pain of paying"</strong> back to digital transactions. 
+                    Tracks, warns, motivates, and reports — so you never lose control again.
+                </p>
+                <div class="grid-3 animate-in delay-4">
+                    <div class="stat-card">
+                        <span style="font-size:clamp(24px,3vw,36px);">📊</span>
+                        <h3 class="light-text" style="font-size:clamp(14px,1.4vw,18px);margin-top:10px;">Smart Tracking</h3>
+                        <p class="small-text light-text">Daily, weekly, monthly breakdown</p>
+                    </div>
+                    <div class="stat-card">
+                        <span style="font-size:clamp(24px,3vw,36px);">⚠️</span>
+                        <h3 class="light-text" style="font-size:clamp(14px,1.4vw,18px);margin-top:10px;">Limit Warnings</h3>
+                        <p class="small-text light-text">Alerts when crossing limits</p>
+                    </div>
+                    <div class="stat-card">
+                        <span style="font-size:clamp(24px,3vw,36px);">💪</span>
+                        <h3 class="light-text" style="font-size:clamp(14px,1.4vw,18px);margin-top:10px;">Motivation Engine</h3>
+                        <p class="small-text light-text">Personalized motivation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: Core Features -->
+        <div class="slide slide-6" data-slide="5">
+            <span class="slide-number dark-text">06 / 19</span>
+            <div class="slide-content">
+                <div class="grid-2">
+                    <div>
+                        <span class="tag tag-outline-dark animate-in delay-1">Core Features</span>
+                        <h2 class="large-title dark-text animate-in delay-2">
+                            Everything You Need. <span class="accent-text">Nothing You Don't.</span>
+                        </h2>
+                        <div class="divider animate-in delay-3"></div>
+                        <ul class="feature-list feature-list-dark animate-in delay-4">
+                            <li><span class="check">✓</span> <span class="dark-text">Real-time spending dashboard</span></li>
+                            <li><span class="check">✓</span> <span class="dark-text">Daily & monthly spend reports</span></li>
+                            <li><span class="check">✓</span> <span class="dark-text">Remaining balance at a glance</span></li>
+                            <li><span class="check">✓</span> <span class="dark-text">Custom spending limits</span></li>
+                            <li><span class="check">✓</span> <span class="dark-text">Smart warnings near limits</span></li>
+                            <li><span class="check">✓</span> <span class="dark-text">AI-powered motivation</span></li>
+                            <li><span class="check">✓</span> <span class="dark-text">Category-wise breakdown</span></li>
+                            <li><span class="check">✓</span> <span class="dark-text">End-of-day push notifications</span></li>
+                        </ul>
+                    </div>
+                    <div class="animate-scale delay-3">
+                        <div class="phone-mockup phone-mockup-light">
+                            <div class="phone-notch" style="background:#fff;"></div>
+                            <div class="phone-screen">
+                                <div class="app-header dark-text" style="color:#0a0a0a;">SpendWise</div>
+                                <div class="balance-display dark-text" style="color:#0a0a0a;">₹12,450</div>
+                                <div class="balance-label dark-text">Remaining this month</div>
+                                <div class="spend-bar" style="background:rgba(0,0,0,0.08);">
+                                    <div class="spend-bar-fill" style="width:68%;background:var(--accent);"></div>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;font-size:clamp(7px,0.8vw,10px);margin-bottom:12px;color:#0a0a0a;opacity:0.5;">
+                                    <span>₹27,550 spent</span>
+                                    <span>₹40,000 limit</span>
+                                </div>
+                                <div class="warning-banner" style="background:rgba(255,107,53,0.1);border-color:rgba(255,107,53,0.3);color:var(--accent);">
+                                    ⚡ ₹1,200 spent today. Limit: ₹1,300
+                                </div>
+                                <div class="spend-item spend-item-light" style="color:#0a0a0a;">
+                                    <div style="display:flex;align-items:center;">
+                                        <div class="spend-icon" style="background:rgba(255,107,53,0.1);">🍕</div>
+                                        <div><div style="font-weight:600;">Zomato</div><div style="font-size:clamp(7px,0.7vw,10px);opacity:0.4;">Food</div></div>
+                                    </div>
+                                    <div style="font-weight:700;color:var(--red);">-₹386</div>
+                                </div>
+                                <div class="spend-item spend-item-light" style="color:#0a0a0a;">
+                                    <div style="display:flex;align-items:center;">
+                                        <div class="spend-icon" style="background:rgba(123,97,255,0.1);">🚗</div>
+                                        <div><div style="font-weight:600;">Uber</div><div style="font-size:clamp(7px,0.7vw,10px);opacity:0.4;">Transport</div></div>
+                                    </div>
+                                    <div style="font-weight:700;color:var(--red);">-₹245</div>
+                                </div>
+                                <div class="spend-item spend-item-light" style="color:#0a0a0a;">
+                                    <div style="display:flex;align-items:center;">
+                                        <div class="spend-icon" style="background:rgba(0,212,170,0.1);">☕</div>
+                                        <div><div style="font-weight:600;">Starbucks</div><div style="font-size:clamp(7px,0.7vw,10px);opacity:0.4;">Drinks</div></div>
+                                    </div>
+                                    <div style="font-weight:700;color:var(--red);">-₹450</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: Smart Reports -->
+        <div class="slide slide-7" data-slide="6">
+            <div class="blob" style="width:min(400px,50vw);height:min(400px,50vw);background:var(--accent3);top:20%;left:-10%;"></div>
+            <span class="slide-number light-text">07 / 19</span>
+            <div class="slide-content">
+                <div class="grid-2">
+                    <div class="animate-scale delay-2">
+                        <div class="phone-mockup">
+                            <div class="phone-notch" style="background:#1a1a1a;"></div>
+                            <div class="phone-screen">
+                                <div class="app-header light-text" style="opacity:0.5;">Daily Report · 14 Jan</div>
+                                <div style="text-align:center;margin:8px 0;">
+                                    <div class="circular-progress">
+                                        <div class="circular-progress-inner">70%</div>
+                                    </div>
+                                    <div style="font-size:clamp(8px,0.9vw,11px);color:rgba(255,255,255,0.4);">of daily limit used</div>
+                                </div>
+                                <div style="display:flex;gap:6px;margin:12px 0;">
+                                    <div style="flex:1;background:rgba(255,255,255,0.05);border-radius:10px;padding:10px;text-align:center;">
+                                        <div style="font-size:clamp(14px,1.6vw,18px);font-weight:700;color:white;font-family:'Space Grotesk';">₹910</div>
+                                        <div style="font-size:clamp(7px,0.7vw,9px);color:rgba(255,255,255,0.4);">Spent</div>
+                                    </div>
+                                    <div style="flex:1;background:rgba(255,255,255,0.05);border-radius:10px;padding:10px;text-align:center;">
+                                        <div style="font-size:clamp(14px,1.6vw,18px);font-weight:700;color:var(--accent2);font-family:'Space Grotesk';">₹390</div>
+                                        <div style="font-size:clamp(7px,0.7vw,9px);color:rgba(255,255,255,0.4);">Left</div>
+                                    </div>
+                                </div>
+                                <div class="chart-bars" style="height:50px;">
+                                    <div class="chart-bar" style="height:80%;background:var(--accent);border-radius:3px;"></div>
+                                    <div class="chart-bar" style="height:50%;background:var(--accent3);border-radius:3px;"></div>
+                                    <div class="chart-bar" style="height:30%;background:var(--accent2);border-radius:3px;"></div>
+                                    <div class="chart-bar" style="height:60%;background:var(--accent);border-radius:3px;"></div>
+                                    <div class="chart-bar" style="height:20%;background:var(--accent2);border-radius:3px;"></div>
+                                </div>
+                                <div class="motivate-banner">
+                                    💪 You saved ₹390 today. That's ₹11,700/month!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="tag tag-outline-light animate-in delay-1">Smart Reports</span>
+                        <h2 class="large-title light-text animate-in delay-2">
+                            Reports That <span class="accent3-text">Actually</span> Make Sense.
+                        </h2>
+                        <div class="divider animate-in delay-3" style="background:var(--accent3);"></div>
+                        <div class="notif-card animate-in delay-4">
+                            <div class="notif-icon" style="background:rgba(255,107,53,0.15);">📋</div>
+                            <div class="notif-content">
+                                <h4 class="light-text">End-of-Day Summary</h4>
+                                <p class="light-text">Pushed every night at 10 PM</p>
+                            </div>
+                        </div>
+                        <div class="notif-card animate-in delay-5">
+                            <div class="notif-icon" style="background:rgba(123,97,255,0.15);">📊</div>
+                            <div class="notif-content">
+                                <h4 class="light-text">Weekly Analysis</h4>
+                                <p class="light-text">Trends & comparison with previous weeks</p>
+                            </div>
+                        </div>
+                        <div class="notif-card animate-in delay-6">
+                            <div class="notif-icon" style="background:rgba(0,212,170,0.15);">📈</div>
+                            <div class="notif-content">
+                                <h4 class="light-text">Monthly Report Card</h4>
+                                <p class="light-text">Financial health score + recommendations</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: Warnings & Motivation -->
+        <div class="slide slide-8" data-slide="7">
+            <span class="slide-number" style="color:rgba(255,255,255,0.7);">08 / 19</span>
+            <div class="slide-content">
+                <div style="text-align:center;">
+                    <span class="tag animate-in delay-1" style="border:1px solid rgba(255,255,255,0.4);color:white;">The Secret Sauce</span>
+                    <h2 class="large-title animate-in delay-2" style="color:white;margin-bottom:12px;">
+                        Doesn't Just Warn.<br>It <u>Motivates</u>.
+                    </h2>
+                    <p class="body-text animate-in delay-3" style="color:rgba(255,255,255,0.85);max-width:600px;margin:0 auto clamp(20px,3vw,40px);">
+                        Most apps say "You spent too much." SpendWise says "Here's how rich you'd be if you save this."
+                    </p>
+                </div>
+                <div class="grid-3 animate-in delay-4">
+                    <div style="background:rgba(255,255,255,0.12);border-radius:16px;padding:clamp(16px,2vw,30px);backdrop-filter:blur(10px);">
+                        <span style="font-size:clamp(24px,3vw,40px);">🚨</span>
+                        <h3 style="color:white;font-size:clamp(15px,1.6vw,20px);margin:10px 0 6px;">Limit Alerts</h3>
+                        <p style="color:rgba(255,255,255,0.7);font-size:clamp(11px,1vw,14px);line-height:1.6;">
+                            "₹1,200 of ₹1,300 daily limit used. Think twice!"
+                        </p>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.12);border-radius:16px;padding:clamp(16px,2vw,30px);backdrop-filter:blur(10px);">
+                        <span style="font-size:clamp(24px,3vw,40px);">💡</span>
+                        <h3 style="color:white;font-size:clamp(15px,1.6vw,20px);margin:10px 0 6px;">Smart Nudges</h3>
+                        <p style="color:rgba(255,255,255,0.7);font-size:clamp(11px,1vw,14px);line-height:1.6;">
+                            "₹500 saved today = ₹560 in 1 year at 12%. Start SIP?"
+                        </p>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.12);border-radius:16px;padding:clamp(16px,2vw,30px);backdrop-filter:blur(10px);">
+                        <span style="font-size:clamp(24px,3vw,40px);">🏆</span>
+                        <h3 style="color:white;font-size:clamp(15px,1.6vw,20px);margin:10px 0 6px;">Achievements</h3>
+                        <p style="color:rgba(255,255,255,0.7);font-size:clamp(11px,1vw,14px);line-height:1.6;">
+                            "7-day streak! You're in the top 10% of savers!"
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: More Features -->
+        <div class="slide slide-9" data-slide="8">
+            <span class="slide-number dark-text">09 / 19</span>
+            <div class="slide-content">
+                <div style="text-align:center;margin-bottom:clamp(16px,3vw,40px);">
+                    <span class="tag tag-outline-dark animate-in delay-1">And There's More</span>
+                    <h2 class="large-title dark-text animate-in delay-2">
+                        Features That <span class="gradient-text">Blow Minds.</span>
+                    </h2>
+                </div>
+                <div class="grid-4 animate-in delay-3">
+                    <div class="feature-card feature-card-light">
+                        <div class="feature-icon" style="background:rgba(255,107,53,0.1);">🤖</div>
+                        <div class="feature-title dark-text">AI Chat Bot</div>
+                        <div class="feature-desc dark-text">"How much on food this week?"</div>
+                    </div>
+                    <div class="feature-card feature-card-light">
+                        <div class="feature-icon" style="background:rgba(123,97,255,0.1);">👨‍👩‍👧‍👦</div>
+                        <div class="feature-title dark-text">Family Mode</div>
+                        <div class="feature-desc dark-text">Manage family spending together</div>
+                    </div>
+                    <div class="feature-card feature-card-light">
+                        <div class="feature-icon" style="background:rgba(0,212,170,0.1);">🎯</div>
+                        <div class="feature-title dark-text">Saving Goals</div>
+                        <div class="feature-desc dark-text">Visual goal tracking</div>
+                    </div>
+                    <div class="feature-card feature-card-light">
+                        <div class="feature-icon" style="background:rgba(255,59,59,0.1);">📍</div>
+                        <div class="feature-title dark-text">Location Alerts</div>
+                        <div class="feature-desc dark-text">"Near mall. 80% budget used"</div>
+                    </div>
+                    <div class="feature-card feature-card-light">
+                        <div class="feature-icon" style="background:rgba(255,107,53,0.1);">📸</div>
+                        <div class="feature-title dark-text">Bill Scanner</div>
+                        <div class="feature-desc dark-text">Track cash spending too</div>
+                    </div>
+                    <div class="feature-card feature-card-light">
+                        <div class="feature-icon" style="background:rgba(123,97,255,0.1);">🔔</div>
+                        <div class="feature-title dark-text">Smart Reminders</div>
+                        <div class="feature-desc dark-text">Bills, EMIs, subscriptions</div>
+                    </div>
+                    <div class="feature-card feature-card-light">
+                        <div class="feature-icon" style="background:rgba(0,212,170,0.1);">📉</div>
+                        <div class="feature-title dark-text">Expense Predictor</div>
+                        <div class="feature-desc dark-text">AI predicts month-end balance</div>
+                    </div>
+                    <div class="feature-card feature-card-light">
+                        <div class="feature-icon" style="background:rgba(255,59,59,0.1);">🏅</div>
+                        <div class="feature-title dark-text">Leaderboard</div>
+                        <div class="feature-desc dark-text">Compete with friends</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: How It Works -->
+        <div class="slide slide-10" data-slide="9">
+            <div class="blob" style="width:min(400px,50vw);height:min(400px,50vw);background:var(--accent2);bottom:-10%;left:10%;"></div>
+            <span class="slide-number light-text">10 / 19</span>
+            <div class="slide-content" style="text-align:center;">
+                <span class="tag tag-outline-light animate-in delay-1">How It Works</span>
+                <h2 class="large-title light-text animate-in delay-2" style="margin-bottom:clamp(24px,4vw,50px);">
+                    Simple. <span class="accent2-text">Powerful.</span> Automatic.
+                </h2>
+                <div class="grid-4 animate-in delay-3">
+                    <div style="text-align:center;">
+                        <div class="float-anim" style="width:clamp(50px,6vw,80px);height:clamp(50px,6vw,80px);border-radius:50%;background:rgba(255,107,53,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:clamp(20px,2.5vw,32px);">1️⃣</div>
+                        <h3 class="light-text" style="font-size:clamp(13px,1.4vw,18px);margin-bottom:6px;">Connect UPI</h3>
+                        <p class="small-text light-text">Link your UPI IDs securely</p>
+                    </div>
+                    <div style="text-align:center;">
+                        <div class="float-anim" style="width:clamp(50px,6vw,80px);height:clamp(50px,6vw,80px);border-radius:50%;background:rgba(123,97,255,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:clamp(20px,2.5vw,32px);animation-delay:0.3s;">2️⃣</div>
+                        <h3 class="light-text" style="font-size:clamp(13px,1.4vw,18px);margin-bottom:6px;">Set Limits</h3>
+                        <p class="small-text light-text">Daily, weekly, monthly caps</p>
+                    </div>
+                    <div style="text-align:center;">
+                        <div class="float-anim" style="width:clamp(50px,6vw,80px);height:clamp(50px,6vw,80px);border-radius:50%;background:rgba(0,212,170,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:clamp(20px,2.5vw,32px);animation-delay:0.6s;">3️⃣</div>
+                        <h3 class="light-text" style="font-size:clamp(13px,1.4vw,18px);margin-bottom:6px;">Live Tracking</h3>
+                        <p class="small-text light-text">Auto-categorized real-time</p>
+                    </div>
+                    <div style="text-align:center;">
+                        <div class="float-anim" style="width:clamp(50px,6vw,80px);height:clamp(50px,6vw,80px);border-radius:50%;background:rgba(255,59,59,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:clamp(20px,2.5vw,32px);animation-delay:0.9s;">4️⃣</div>
+                        <h3 class="light-text" style="font-size:clamp(13px,1.4vw,18px);margin-bottom:6px;">Get Smarter</h3>
+                        <p class="small-text light-text">Reports + warnings + motivation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: A Day With SpendWise (NEW) -->
+        <div class="slide slide-13" data-slide="10">
+            <div class="blob" style="width:min(350px,45vw);height:min(350px,45vw);background:var(--accent3);top:10%;right:-5%;"></div>
+            <span class="slide-number light-text">11 / 19</span>
+            <div class="slide-content">
+                <div class="grid-2">
+                    <div>
+                        <span class="tag tag-outline-light animate-in delay-1">User Journey</span>
+                        <h2 class="large-title light-text animate-in delay-2">
+                            A Day With <span class="accent3-text">SpendWise.</span>
+                        </h2>
+                        <div class="divider animate-in delay-3" style="background:var(--accent3);"></div>
+                        <div class="timeline animate-in delay-4">
+                            <div class="timeline-item">
+                                <h4>8:00 AM — Morning Brief</h4>
+                                <p>"Good morning! You have ₹1,300 to spend today. Yesterday you saved ₹200 🎉"</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>12:30 PM — Lunch Alert</h4>
+                                <p>"₹350 spent at Zomato. ₹950 remaining. You usually spend ₹200 more by evening."</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>5:00 PM — Warning</h4>
+                                <p>"⚠️ ₹1,100 spent. Only ₹200 left. Skip that coffee today?"</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4>9:00 PM — Motivation</h4>
+                                <p>"You stayed within limit! 💪 ₹200 saved today = ₹6,000/month = ₹72,000/year!"</p>
+                            </div>
+                            <div class="timeline-item" style="margin-bottom:0;">
+                                <h4>10:00 PM — Daily Report</h4>
+                                <p>"Full breakdown sent. Your score: 8.5/10. Streak: 4 days! 🔥"</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animate-scale delay-3" style="text-align:center;">
+                        <div class="phone-mockup">
+                            <div class="phone-notch" style="background:#1a1a1a;"></div>
+                            <div class="phone-screen">
+                                <div class="app-header light-text" style="opacity:0.5;">SpendWise · Today</div>
+                                <div style="text-align:center;padding:8px 0;">
+                                    <div style="font-family:'Space Grotesk';font-size:clamp(24px,3vw,32px);font-weight:700;color:var(--accent2);">₹200</div>
+                                    <div style="font-size:clamp(8px,0.8vw,10px);color:rgba(255,255,255,0.4);">saved today</div>
+                                </div>
+                                <div style="display:flex;justify-content:center;gap:6px;margin:8px 0;">
+                                    <div style="width:24px;height:24px;border-radius:50%;background:var(--accent2);font-size:10px;display:flex;align-items:center;justify-content:center;">🔥</div>
+                                    <div style="width:24px;height:24px;border-radius:50%;background:var(--accent2);font-size:10px;display:flex;align-items:center;justify-content:center;">🔥</div>
+                                    <div style="width:24px;height:24px;border-radius:50%;background:var(--accent2);font-size:10px;display:flex;align-items:center;justify-content:center;">🔥</div>
+                                    <div style="width:24px;height:24px;border-radius:50%;background:var(--accent2);font-size:10px;display:flex;align-items:center;justify-content:center;">🔥</div>
+                                    <div style="width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,0.1);font-size:10px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);">5</div>
+                                </div>
+                                <div style="font-size:clamp(8px,0.8vw,10px);color:rgba(255,255,255,0.3);text-align:center;margin-bottom:10px;">4 day streak!</div>
+                                <div class="motivate-banner" style="font-size:clamp(8px,0.8vw,10px);">
+                                    💪 Keep going! 3 more days to unlock "Weekly Warrior" badge!
+                                </div>
+                                <div class="spend-item" style="color:white;">
+                                    <div style="display:flex;align-items:center;">
+                                        <div class="spend-icon" style="background:rgba(255,107,53,0.1);">🍕</div>
+                                        <div><div style="font-weight:600;font-size:clamp(9px,1vw,12px);">Lunch</div></div>
+                                    </div>
+                                    <div style="font-weight:700;color:var(--red);font-size:clamp(9px,1vw,12px);">-₹350</div>
+                                </div>
+                                <div class="spend-item" style="color:white;">
+                                    <div style="display:flex;align-items:center;">
+                                        <div class="spend-icon" style="background:rgba(123,97,255,0.1);">🚌</div>
+                                        <div><div style="font-weight:600;font-size:clamp(9px,1vw,12px);">Metro</div></div>
+                                    </div>
+                                    <div style="font-weight:700;color:var(--red);font-size:clamp(9px,1vw,12px);">-₹60</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 12: Competitor Comparison (NEW) -->
+        <div class="slide slide-14" data-slide="11">
+            <span class="slide-number dark-text">12 / 19</span>
+            <div class="slide-content">
+                <div style="text-align:center;margin-bottom:clamp(16px,3vw,40px);">
+                    <span class="tag tag-outline-dark animate-in delay-1">Why SpendWise Wins</span>
+                    <h2 class="large-title dark-text animate-in delay-2">
+                        Others Track. We <span class="accent-text">Transform.</span>
+                    </h2>
+                </div>
+                <div class="animate-in delay-3" style="overflow-x:auto;">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th class="dark-text">Feature</th>
+                                <th class="dark-text">Bank Apps</th>
+                                <th class="dark-text">Walnut/ET Money</th>
+                                <th class="dark-text highlight-col" style="color:var(--accent);">SpendWise ⭐</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="dark-text" style="font-weight:600;">Real-time Tracking</td>
+                                <td class="dark-text">Basic ⚪</td>
+                                <td class="dark-text">Yes ✅</td>
+                                <td class="dark-text highlight-col">Yes + AI Categories ✅✅</td>
+                            </tr>
+                            <tr>
+                                <td class="dark-text" style="font-weight:600;">Spending Limits</td>
+                                <td class="dark-text">No ❌</td>
+                                <td class="dark-text">Basic ⚪</td>
+                                <td class="dark-text highlight-col">Daily/Weekly/Monthly ✅✅</td>
+                            </tr>
+                            <tr>
+                                <td class="dark-text" style="font-weight:600;">Smart Warnings</td>
+                                <td class="dark-text">No ❌</td>
+                                <td class="dark-text">No ❌</td>
+                                <td class="dark-text highlight-col">Yes + Context ✅✅</td>
+                            </tr>
+                            <tr>
+                                <td class="dark-text" style="font-weight:600;">Motivation System</td>
+                                <td class="dark-text">No ❌</td>
+                                <td class="dark-text">No ❌</td>
+                                <td class="dark-text highlight-col">AI-Powered ✅✅</td>
+                            </tr>
+                            <tr>
+                                <td class="dark-text" style="font-weight:600;">Daily Push Reports</td>
+                                <td class="dark-text">No ❌</td>
+                                <td class="dark-text">Weekly ⚪</td>
+                                <td class="dark-text highlight-col">Daily + Weekly + Monthly ✅✅</td>
+                            </tr>
+                            <tr>
+                                <td class="dark-text" style="font-weight:600;">Gamification</td>
+                                <td class="dark-text">No ❌</td>
+                                <td class="dark-text">No ❌</td>
+                                <td class="dark-text highlight-col">Streaks + Badges + Leaderboard ✅✅</td>
+                            </tr>
+                            <tr>
+                                <td class="dark-text" style="font-weight:600;">Behavioral Science</td>
+                                <td class="dark-text">No ❌</td>
+                                <td class="dark-text">No ❌</td>
+                                <td class="dark-text highlight-col">"Pain of Paying" Digital ✅✅</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 13: Revenue Model (NEW) -->
+        <div class="slide slide-15" data-slide="12">
+            <div class="blob" style="width:min(400px,50vw);height:min(400px,50vw);background:var(--accent);bottom:-15%;right:-5%;"></div>
+            <span class="slide-number light-text">13 / 19</span>
+            <div class="slide-content" style="text-align:center;">
+                <span class="tag tag-outline-light animate-in delay-1">Business Model</span>
+                <h2 class="large-title light-text animate-in delay-2" style="margin-bottom:clamp(20px,3vw,40px);">
+                    How SpendWise <span class="accent-text">Makes Money.</span>
+                </h2>
+                <div class="grid-3 animate-in delay-3">
+                    <div class="revenue-card">
+                        <div class="revenue-icon">🆓</div>
+                        <div class="revenue-title">Freemium</div>
+                        <div class="revenue-desc">Basic tracking free forever. Pro features at ₹99/month — cheaper than one Zomato order.</div>
+                    </div>
+                    <div class="revenue-card">
+                        <div class="revenue-icon">🏦</div>
+                        <div class="revenue-title">Partner Banks</div>
+                        <div class="revenue-desc">Banks pay for financial literacy integration. Users get better savings products.</div>
+                    </div>
+                    <div class="revenue-card">
+                        <div class="revenue-icon">📊</div>
+                        <div class="revenue-title">Anonymized Insights</div>
+                        <div class="revenue-desc">Aggregated spending trends for businesses. Zero personal data shared. Ever.</div>
+                    </div>
+                    <div class="revenue-card">
+                        <div class="revenue-icon">💳</div>
+                        <div class="revenue-title">Smart Recommendations</div>
+                        <div class="revenue-desc">Suggest better credit cards, SIPs, and insurance based on spending patterns.</div>
+                    </div>
+                    <div class="revenue-card">
+                        <div class="revenue-icon">🎓</div>
+                        <div class="revenue-title">Financial Courses</div>
+                        <div class="revenue-desc">Micro-learning modules on budgeting, investing, and money management.</div>
+                    </div>
+                    <div class="revenue-card">
+                        <div class="revenue-icon">🤝</div>
+                        <div class="revenue-title">Enterprise B2B</div>
+                        <div class="revenue-desc">Companies offer SpendWise Pro as employee benefit for financial wellness.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 14: Why People Will Buy This -->
+        <div class="slide slide-11" data-slide="13">
+            <span class="slide-number" style="color:rgba(255,255,255,0.7);">14 / 19</span>
+            <div class="slide-content">
+                <div style="text-align:center;margin-bottom:clamp(16px,3vw,40px);">
+                    <span class="tag animate-in delay-1" style="background:rgba(255,255,255,0.2);color:white;">Market Potential</span>
+                    <h2 class="large-title animate-in delay-2" style="color:white;margin-bottom:12px;">
+                        Why This Will Go <u>Viral</u>.
+                    </h2>
+                </div>
+                <div class="grid-2" style="gap:clamp(20px,3vw,40px);">
+                    <div class="animate-left delay-3">
+                        <div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:clamp(16px,2vw,30px);margin-bottom:clamp(10px,1.5vw,20px);backdrop-filter:blur(10px);">
+                            <h3 style="color:white;font-size:clamp(16px,1.8vw,24px);margin-bottom:8px;">🇮🇳 300M+ UPI Users</h3>
+                            <p style="color:rgba(255,255,255,0.8);font-size:clamp(12px,1.1vw,15px);line-height:1.6;">
+                                Every single one needs spending awareness. That's our market.
+                            </p>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:clamp(16px,2vw,30px);margin-bottom:clamp(10px,1.5vw,20px);backdrop-filter:blur(10px);">
+                            <h3 style="color:white;font-size:clamp(16px,1.8vw,24px);margin-bottom:8px;">📱 Shareable Reports</h3>
+                            <p style="color:rgba(255,255,255,0.8);font-size:clamp(12px,1.1vw,15px);line-height:1.6;">
+                                Savings streaks on Instagram & WhatsApp. Free organic growth.
+                            </p>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:clamp(16px,2vw,30px);backdrop-filter:blur(10px);">
+                            <h3 style="color:white;font-size:clamp(16px,1.8vw,24px);margin-bottom:8px;">🏆 Gamification Hook</h3>
+                            <p style="color:rgba(255,255,255,0.8);font-size:clamp(12px,1.1vw,15px);line-height:1.6;">
+                                Same dopamine that made you overspend, now makes you save.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="animate-right delay-4">
+                        <div style="background:rgba(0,0,0,0.2);border-radius:16px;padding:clamp(20px,3vw,40px);text-align:center;backdrop-filter:blur(10px);">
+                            <div style="font-size:clamp(32px,4vw,60px);margin-bottom:12px;">🚀</div>
+                            <h3 style="color:white;font-size:clamp(20px,2.5vw,32px);font-family:'Space Grotesk';margin-bottom:16px;">Growth Potential</h3>
+                            <div style="display:flex;flex-direction:column;gap:12px;">
+                                <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:clamp(10px,1.2vw,16px);">
+                                    <div style="font-family:'Space Grotesk';font-size:clamp(18px,2.2vw,28px);font-weight:700;color:white;">50M+</div>
+                                    <div style="font-size:clamp(9px,0.9vw,12px);color:rgba(255,255,255,0.5);">Year 1 Downloads</div>
+                                </div>
+                                <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:clamp(10px,1.2vw,16px);">
+                                    <div style="font-family:'Space Grotesk';font-size:clamp(18px,2.2vw,28px);font-weight:700;color:white;">₹5,000 Cr</div>
+                                    <div style="font-size:clamp(9px,0.9vw,12px);color:rgba(255,255,255,0.5);">Money Saved by Users</div>
+                                </div>
+                                <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:clamp(10px,1.2vw,16px);">
+                                    <div style="font-family:'Space Grotesk';font-size:clamp(18px,2.2vw,28px);font-weight:700;color:white;">Gen Z + Millennials</div>
+                                    <div style="font-size:clamp(9px,0.9vw,12px);color:rgba(255,255,255,0.5);">Primary Target</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 15: Impact Stories -->
+        <div class="slide slide-12" data-slide="14">
+            <span class="slide-number dark-text">15 / 19</span>
+            <div class="slide-content" style="text-align:center;">
+                <span class="tag tag-outline-dark animate-in delay-1">Real Impact</span>
+                <h2 class="large-title dark-text animate-in delay-2" style="margin-bottom:12px;">
+                    How It <span class="gradient-text">Changes Lives.</span>
+                </h2>
+                <p class="body-text dark-text animate-in delay-3" style="max-width:600px;margin:0 auto clamp(20px,3vw,40px);">
+                    This isn't just an app. It's a behavioral revolution.
+                </p>
+                <div class="grid-3 animate-in delay-4">
+                    <div class="feature-card feature-card-light" style="text-align:left;">
+                        <span style="font-size:clamp(24px,3vw,40px);display:block;margin-bottom:12px;">👨‍🎓</span>
+                        <h3 class="dark-text" style="font-size:clamp(16px,1.6vw,20px);margin-bottom:6px;">College Student</h3>
+                        <p class="dark-text" style="font-size:clamp(11px,1vw,14px);opacity:0.7;line-height:1.6;">
+                            "₹800/day on random stuff → saved ₹12K/month. That's my laptop fund."
+                        </p>
+                    </div>
+                    <div class="feature-card feature-card-light" style="text-align:left;">
+                        <span style="font-size:clamp(24px,3vw,40px);display:block;margin-bottom:12px;">👩‍💼</span>
+                        <h3 class="dark-text" style="font-size:clamp(16px,1.6vw,20px);margin-bottom:6px;">Working Pro</h3>
+                        <p class="dark-text" style="font-size:clamp(11px,1vw,14px);opacity:0.7;line-height:1.6;">
+                            "₹60K salary, always broke. Found ₹22K going to junk. Now investing ₹15K/month."
+                        </p>
+                    </div>
+                    <div class="feature-card feature-card-light" style="text-align:left;">
+                        <span style="font-size:clamp(24px,3vw,40px);display:block;margin-bottom:12px;">👨‍👩‍👧</span>
+                        <h3 class="dark-text" style="font-size:clamp(16px,1.6vw,20px);margin-bottom:6px;">Family</h3>
+                        <p class="dark-text" style="font-size:clamp(11px,1vw,14px);opacity:0.7;line-height:1.6;">
+                            "₹45K/month on things we didn't need. Now saving for family vacations."
+                        </p>
+                    </div>
+                </div>
+                <div class="animate-in delay-5" style="margin-top:clamp(16px,3vw,40px);">
+                    <div style="max-width:600px;margin:0 auto;text-align:left;background:rgba(0,212,170,0.06);border:1px solid rgba(0,212,170,0.2);border-left:3px solid var(--accent2);border-radius:12px;padding:clamp(12px,1.5vw,20px) clamp(14px,1.8vw,24px);">
+                        <p class="dark-text" style="font-size:clamp(13px,1.2vw,16px);">
+                            <strong>Bottom line:</strong> Indians can collectively save <span class="accent2-text" style="font-weight:800;">₹50,000+ Crore annually</span> with spending awareness.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 16: Roadmap (NEW) -->
+        <div class="slide slide-16" data-slide="15">
+            <span class="slide-number" style="color:rgba(255,255,255,0.7);">16 / 19</span>
+            <div class="slide-content" style="text-align:center;">
+                <span class="tag animate-in delay-1" style="background:rgba(255,255,255,0.2);color:white;">The Roadmap</span>
+                <h2 class="large-title animate-in delay-2" style="color:white;margin-bottom:clamp(20px,3vw,40px);">
+                    From Idea to <u>Revolution</u>.
+                </h2>
+                <div class="grid-4 animate-in delay-3">
+                    <div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:clamp(16px,2vw,28px);backdrop-filter:blur(10px);text-align:center;">
+                        <div style="font-size:clamp(20px,2.5vw,36px);margin-bottom:8px;">🏗️</div>
+                        <h3 style="color:white;font-size:clamp(14px,1.4vw,18px);margin-bottom:6px;">Q1: Build</h3>
+                        <p style="color:rgba(255,255,255,0.6);font-size:clamp(10px,1vw,13px);line-height:1.5;">Core app + UPI integration + basic tracking & limits</p>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:clamp(16px,2vw,28px);backdrop-filter:blur(10px);text-align:center;">
+                        <div style="font-size:clamp(20px,2.5vw,36px);margin-bottom:8px;">🚀</div>
+                        <h3 style="color:white;font-size:clamp(14px,1.4vw,18px);margin-bottom:6px;">Q2: Launch</h3>
+                        <p style="color:rgba(255,255,255,0.6);font-size:clamp(10px,1vw,13px);line-height:1.5;">Beta launch + AI reports + gamification + 10K users</p>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:clamp(16px,2vw,28px);backdrop-filter:blur(10px);text-align:center;">
+                        <div style="font-size:clamp(20px,2.5vw,36px);margin-bottom:8px;">📈</div>
+                        <h3 style="color:white;font-size:clamp(14px,1.4vw,18px);margin-bottom:6px;">Q3: Scale</h3>
+                        <p style="color:rgba(255,255,255,0.6);font-size:clamp(10px,1vw,13px);line-height:1.5;">Viral features + social sharing + family mode + 1M users</p>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:clamp(16px,2vw,28px);backdrop-filter:blur(10px);text-align:center;">
+                        <div style="font-size:clamp(20px,2.5vw,36px);margin-bottom:8px;">🌍</div>
+                        <h3 style="color:white;font-size:clamp(14px,1.4vw,18px);margin-bottom:6px;">Q4: Dominate</h3>
+                        <p style="color:rgba(255,255,255,0.6);font-size:clamp(10px,1vw,13px);line-height:1.5;">Bank partnerships + B2B + international expansion</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 17: The Vision (NEW) -->
+        <div class="slide slide-17" data-slide="16">
+            <div class="blob" style="width:min(500px,60vw);height:min(500px,60vw);background:var(--accent2);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+            <span class="slide-number light-text">17 / 19</span>
+            <div class="slide-content" style="text-align:center;">
+                <span class="tag tag-outline-light animate-in delay-1">The Bigger Vision</span>
+                <h1 class="mega-title light-text animate-in delay-2" style="margin-bottom:20px;">
+                    Not Just An App.<br>A <span class="accent2-text">Movement</span>.
+                </h1>
+                <p class="body-text light-text animate-in delay-3" style="max-width:700px;margin:0 auto 24px;">
+                    Imagine a generation that grows up financially aware. Where saving is cool. Where spending wisely is a flex. 
+                    Where no one wonders <em>"where did my salary go?"</em>
+                </p>
+                <div class="grid-3 animate-in delay-4" style="max-width:800px;margin:0 auto;">
+                    <div class="stat-card">
+                        <span style="font-size:clamp(28px,3.5vw,48px);">🧠</span>
+                        <h3 class="light-text" style="font-size:clamp(14px,1.4vw,18px);margin-top:8px;">Financial Literacy</h3>
+                        <p class="small-text light-text">Making money education automatic</p>
+                    </div>
+                    <div class="stat-card">
+                        <span style="font-size:clamp(28px,3.5vw,48px);">💚</span>
+                        <h3 class="light-text" style="font-size:clamp(14px,1.4vw,18px);margin-top:8px;">Mental Peace</h3>
+                        <p class="small-text light-text">No more month-end anxiety</p>
+                    </div>
+                    <div class="stat-card">
+                        <span style="font-size:clamp(28px,3.5vw,48px);">🇮🇳</span>
+                        <h3 class="light-text" style="font-size:clamp(14px,1.4vw,18px);margin-top:8px;">Stronger Economy</h3>
+                        <p class="small-text light-text">More savings = more investments = growth</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 18: Conclusion -->
+        <div class="slide slide-18" data-slide="17">
+            <div class="blob" style="width:min(500px,60vw);height:min(500px,60vw);background:var(--accent);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+            <div class="blob" style="width:min(300px,40vw);height:min(300px,40vw);background:var(--accent3);top:20%;right:10%;"></div>
+            <span class="slide-number light-text">18 / 19</span>
+            <div class="slide-content" style="text-align:center;">
+                <span class="tag tag-outline-light animate-in delay-1">Conclusion</span>
+                <h1 class="mega-title light-text animate-in delay-2" style="margin-bottom:20px;">
+                    This <span class="accent-text">Must</span> Become Real.
+                </h1>
+                <p class="body-text light-text animate-in delay-3" style="max-width:700px;margin:0 auto 24px;">
+                    UPI changed how India pays. SpendWise will change how India <strong>thinks about paying</strong>. 
+                    It's about <em>conscious</em> spending. When you know where every rupee goes, you own your future.
+                </p>
+                <div class="animate-in delay-4" style="max-width:700px;margin:0 auto;">
+                    <div style="display:flex;gap:clamp(8px,1.2vw,16px);justify-content:center;flex-wrap:wrap;margin-bottom:24px;">
+                        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:clamp(10px,1.2vw,16px) clamp(14px,1.8vw,24px);">
+                            <span style="font-size:clamp(16px,2vw,24px);">✅</span>
+                            <p class="light-text" style="font-size:clamp(10px,1vw,13px);margin-top:4px;">Solves real problem</p>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:clamp(10px,1.2vw,16px) clamp(14px,1.8vw,24px);">
+                            <span style="font-size:clamp(16px,2vw,24px);">✅</span>
+                            <p class="light-text" style="font-size:clamp(10px,1vw,13px);margin-top:4px;">300M+ users</p>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:clamp(10px,1.2vw,16px) clamp(14px,1.8vw,24px);">
+                            <span style="font-size:clamp(16px,2vw,24px);">✅</span>
+                            <p class="light-text" style="font-size:clamp(10px,1vw,13px);margin-top:4px;">Science backed</p>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:clamp(10px,1.2vw,16px) clamp(14px,1.8vw,24px);">
+                            <span style="font-size:clamp(16px,2vw,24px);">✅</span>
+                            <p class="light-text" style="font-size:clamp(10px,1vw,13px);margin-top:4px;">Viral potential</p>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:clamp(10px,1.2vw,16px) clamp(14px,1.8vw,24px);">
+                            <span style="font-size:clamp(16px,2vw,24px);">✅</span>
+                            <p class="light-text" style="font-size:clamp(10px,1vw,13px);margin-top:4px;">Changes lives</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="animate-in delay-5">
+                    <p class="light-text" style="font-size:clamp(18px,2.5vw,28px);font-family:'Space Grotesk';font-weight:700;letter-spacing:-1px;">
+                        <span class="accent-text">"</span>Best time to save was yesterday.<br>Second best is <span class="accent2-text">now</span>.<span class="accent-text">"</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 19: Team -->
+        <div class="slide slide-19" data-slide="18">
+            <div class="blob" style="width:min(400px,50vw);height:min(400px,50vw);background:var(--accent);top:-10%;left:-10%;"></div>
+            <div class="blob" style="width:min(300px,40vw);height:min(300px,40vw);background:var(--accent3);bottom:-10%;right:-5%;"></div>
+            <div class="blob" style="width:min(250px,30vw);height:min(250px,30vw);background:var(--accent2);top:30%;right:20%;"></div>
+            <span class="slide-number light-text">19 / 19</span>
+            <div class="slide-content" style="text-align:center;">
+                <div class="animate-in delay-1">
+                    <p class="small-text light-text" style="letter-spacing:4px;text-transform:uppercase;margin-bottom:16px;">A Concept By</p>
+                </div>
+                <h1 class="mega-title light-text animate-in delay-2" style="margin-bottom:clamp(24px,4vw,50px);">
+                    <span class="gradient-text">Made With ❤️</span>
+                </h1>
+                <div class="team-grid animate-in delay-3">
+                    <div class="team-member animate-scale delay-3">
+                        <div class="team-avatar" style="background:linear-gradient(135deg,#FF6B35,#ff8f65);">G</div>
+                        <div class="team-name">Gaurav Gang</div>
+                    </div>
+                    <div class="team-member animate-scale delay-4">
+                        <div class="team-avatar" style="background:linear-gradient(135deg,#7B61FF,#a78bfa);">G</div>
+                        <div class="team-name">Gurnoor Singh</div>
+                    </div>
+                    <div class="team-member animate-scale delay-5">
+                        <div class="team-avatar" style="background:linear-gradient(135deg,#00D4AA,#34d399);">K</div>
+                        <div class="team-name">Kartik</div>
+                    </div>
+                    <div class="team-member animate-scale delay-6">
+                        <div class="team-avatar" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);">T</div>
+                        <div class="team-name">Tanvi</div>
+                    </div>
+                </div>
+                <div class="animate-in delay-7" style="margin-top:clamp(24px,4vw,50px);">
+                    <p class="light-text" style="font-size:clamp(11px,1.2vw,16px);opacity:0.3;font-family:'Space Grotesk';letter-spacing:2px;">
+                        SPENDWISE · DIGITAL WIREFRAMING · 2026
+                    </p>
+                </div>
+                <div class="animate-in delay-8" style="margin-top:16px;">
+                    <p class="light-text" style="font-size:clamp(16px,2vw,24px);font-family:'Space Grotesk';font-weight:600;">
+                        Thank you. <span class="accent-text">Now go save some money.</span> 💰
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Fix mobile viewport height
+        function setVH() {
+            let vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        }
+        setVH();
+        window.addEventListener('resize', setVH);
+
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+        let isTransitioning = false;
+        const transitionDuration = 900;
+        const overlay = document.getElementById('transitionOverlay');
+        const progressBar = document.getElementById('progressBar');
+        const scrollIndicator = document.getElementById('scrollIndicator');
+
+        // Create nav dots
+        const navDotsContainer = document.getElementById('navDots');
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('button');
+            dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+            dot.addEventListener('click', () => goToSlide(i));
+            navDotsContainer.appendChild(dot);
+        }
+
+        function updateProgressBar() {
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = progress + '%';
+        }
+
+        function updateNavDots() {
+            document.querySelectorAll('.nav-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        function updateScrollIndicator() {
+            scrollIndicator.style.opacity = currentSlide === totalSlides - 1 ? '0' : '1';
+        }
+
+        const lightSlides = [2, 5, 8, 11, 14];
+
+        function updateNavDotsColor() {
+            const isLight = lightSlides.includes(currentSlide);
+            navDotsContainer.querySelectorAll('.nav-dot').forEach(dot => {
+                if (!dot.classList.contains('active')) {
+                    dot.style.background = isLight ? 'rgba(0,0,0,0.15)' : 'rgba(255,255,255,0.2)';
+                } else {
+                    dot.style.background = 'var(--accent)';
+                }
+            });
+
+            const scrollSpan = scrollIndicator.querySelector('span');
+            const scrollArrowEl = scrollIndicator.querySelector('.scroll-arrow');
+            if (isLight) {
+                scrollSpan.style.color = 'rgba(0,0,0,0.4)';
+                scrollArrowEl.style.borderColor = 'rgba(0,0,0,0.4)';
+            } else {
+                scrollSpan.style.color = 'rgba(255,255,255,0.4)';
+                scrollArrowEl.style.borderColor = 'rgba(255,255,255,0.4)';
+            }
+        }
+
+        function goToSlide(index) {
+            if (isTransitioning || index === currentSlide || index < 0 || index >= totalSlides) return;
+            isTransitioning = true;
+
+            overlay.classList.remove('active');
+            void overlay.offsetWidth;
+            overlay.classList.add('active');
+
+            const prevIndex = currentSlide;
+
+            setTimeout(() => {
+                slides.forEach((slide, i) => {
+                    slide.classList.remove('active', 'prev', 'next');
+                    if (i < index) slide.classList.add('prev');
+                    else if (i > index) slide.classList.add('next');
+                });
+
+                currentSlide = index;
+                slides[currentSlide].classList.add('active');
+
+                updateProgressBar();
+                updateNavDots();
+                updateScrollIndicator();
+                updateNavDotsColor();
+            }, 420);
+
+            setTimeout(() => {
+                overlay.classList.remove('active');
+                isTransitioning = false;
+            }, transitionDuration + 100);
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) goToSlide(currentSlide - 1);
+        }
+
+        // Wheel
+        let lastWheelTime = 0;
+        document.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const now = Date.now();
+            if (now - lastWheelTime < 1000) return;
+            lastWheelTime = now;
+            if (e.deltaY > 0) nextSlide();
+            else prevSlide();
+        }, { passive: false });
+
+        // Keyboard
+        document.addEventListener('keydown', (e) => {
+            if (['ArrowDown', 'ArrowRight', ' ', 'PageDown'].includes(e.key)) {
+                e.preventDefault();
+                nextSlide();
+            } else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                goToSlide(0);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                goToSlide(totalSlides - 1);
+            }
+        });
+
+        // Touch
+        let touchStartY = 0;
+        let touchStartX = 0;
+        let touchStartTime = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartY = e.touches[0].clientY;
+            touchStartX = e.touches[0].clientX;
+            touchStartTime = Date.now();
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+            const touchEndY = e.changedTouches[0].clientY;
+            const touchEndX = e.changedTouches[0].clientX;
+            const diffY = touchStartY - touchEndY;
+            const diffX = touchStartX - touchEndX;
+            const elapsed = Date.now() - touchStartTime;
+
+            if (elapsed > 500) return;
+
+            if (Math.abs(diffY) > Math.abs(diffX) && Math.abs(diffY) > 40) {
+                if (diffY > 0) nextSlide();
+                else prevSlide();
+            }
+        }, { passive: true });
+
+        // Animate chart bars
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.target.classList.contains('active')) {
+                    const bars = mutation.target.querySelectorAll('.chart-bar');
+                    bars.forEach(bar => {
+                        const height = bar.style.height;
+                        bar.style.height = '0%';
+                        requestAnimationFrame(() => {
+                            setTimeout(() => { bar.style.height = height; }, 500);
+                        });
+                    });
+
+                    const fills = mutation.target.querySelectorAll('.spend-bar-fill');
+                    fills.forEach(fill => {
+                        const width = fill.style.width;
+                        fill.style.width = '0%';
+                        requestAnimationFrame(() => {
+                            setTimeout(() => { fill.style.width = width; }, 800);
+                        });
+                    });
+                }
+            });
+        });
+
+        slides.forEach(slide => {
+            observer.observe(slide, { attributes: true, attributeFilter: ['class'] });
+        });
+
+        // Init
+        updateProgressBar();
+        updateNavDotsColor();
+        updateScrollIndicator();
+
+        // Add particles to slide 1
+        (function createParticles() {
+            const slide1 = document.querySelector('.slide-1');
+            for (let i = 0; i < 20; i++) {
+                const p = document.createElement('div');
+                p.style.cssText = `
+                    position:absolute;
+                    width:${Math.random()*4+2}px;
+                    height:${Math.random()*4+2}px;
+                    background:rgba(255,255,255,${Math.random()*0.1+0.03});
+                    border-radius:50%;
+                    left:${Math.random()*100}%;
+                    top:${Math.random()*100}%;
+                    pointer-events:none;
+                    z-index:1;
+                `;
+                slide1.appendChild(p);
+            }
+        })();
+
+        // Keyboard shortcut hint
+        console.log('%c🎯 SpendWise Presentation', 'font-size:20px;font-weight:bold;color:#FF6B35;');
+        console.log('%cUse ↑↓ arrows, scroll, or click dots to navigate', 'font-size:12px;color:#888;');
+    </script>
+</body>
+</html>
