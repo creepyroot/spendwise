@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SpendWise - Digital Wireframing</title>
+    <title>Online vs Classroom Learning - Research Presentation</title>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         * {
@@ -87,12 +87,9 @@
         .slide-11 { background: linear-gradient(135deg, #00D4AA 0%, #7B61FF 100%); }
         .slide-12 { background: #f5f5f0; }
         .slide-13 { background: #1a1a2e; }
-        .slide-14 { background: #f5f5f0; }
-        .slide-15 { background: #0a0a0a; }
-        .slide-16 { background: linear-gradient(135deg, #FF6B35 0%, #7B61FF 100%); }
-        .slide-17 { background: #0a0a0a; }
-        .slide-18 { background: #0a0a0a; }
-        .slide-19 { background: #0a0a0a; }
+        .slide-14 { background: #0a0a0a; }
+        .slide-15 { background: linear-gradient(135deg, #FF6B35 0%, #7B61FF 100%); }
+        .slide-16 { background: #0a0a0a; }
 
         .slide-content {
             max-width: 1200px;
@@ -224,123 +221,6 @@
             gap: clamp(10px, 1.5vw, 24px);
         }
 
-        /* Phone Mockup */
-        .phone-mockup {
-            width: clamp(160px, 20vw, 260px);
-            height: clamp(320px, 40vw, 520px);
-            background: #1a1a1a;
-            border-radius: clamp(20px, 3vw, 40px);
-            border: 3px solid #333;
-            position: relative;
-            overflow: hidden;
-            margin: 0 auto;
-            box-shadow: 0 40px 80px rgba(0,0,0,0.4);
-        }
-
-        .phone-mockup-light {
-            background: #ffffff;
-            border-color: #ddd;
-            box-shadow: 0 40px 80px rgba(0,0,0,0.15);
-        }
-
-        .phone-notch {
-            width: clamp(60px, 10vw, 120px);
-            height: clamp(14px, 2vw, 28px);
-            background: inherit;
-            border-radius: 0 0 20px 20px;
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 5;
-        }
-
-        .phone-screen {
-            padding: clamp(25px, 3vw, 40px) clamp(12px, 1.5vw, 20px) clamp(12px, 1.5vw, 20px);
-            height: 100%;
-            overflow: hidden;
-        }
-
-        .phone-screen .app-header {
-            font-size: clamp(8px, 1vw, 11px);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: clamp(8px, 1.2vw, 15px);
-        }
-
-        .phone-screen .balance-display {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(22px, 3vw, 36px);
-            font-weight: 700;
-            margin-bottom: 5px;
-        }
-
-        .phone-screen .balance-label {
-            font-size: clamp(8px, 0.9vw, 11px);
-            opacity: 0.5;
-            margin-bottom: clamp(10px, 1.5vw, 20px);
-        }
-
-        .phone-screen .spend-bar {
-            height: clamp(5px, 0.7vw, 8px);
-            background: rgba(255,255,255,0.1);
-            border-radius: 4px;
-            margin-bottom: 8px;
-            overflow: hidden;
-        }
-
-        .phone-screen .spend-bar-fill {
-            height: 100%;
-            border-radius: 4px;
-            transition: width 1.5s ease;
-        }
-
-        .phone-screen .spend-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: clamp(6px, 0.8vw, 10px) 0;
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-            font-size: clamp(9px, 1vw, 12px);
-        }
-
-        .phone-screen .spend-item-light {
-            border-bottom-color: rgba(0,0,0,0.06);
-        }
-
-        .phone-screen .spend-icon {
-            width: clamp(22px, 2.5vw, 32px);
-            height: clamp(22px, 2.5vw, 32px);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: clamp(12px, 1.3vw, 16px);
-            margin-right: clamp(6px, 0.8vw, 10px);
-        }
-
-        .phone-screen .warning-banner {
-            background: rgba(255,59,59,0.15);
-            border: 1px solid rgba(255,59,59,0.3);
-            border-radius: 10px;
-            padding: clamp(8px, 1vw, 12px);
-            margin: clamp(8px, 1vw, 12px) 0;
-            font-size: clamp(8px, 0.9vw, 11px);
-            color: #FF3B3B;
-        }
-
-        .phone-screen .motivate-banner {
-            background: rgba(0,212,170,0.15);
-            border: 1px solid rgba(0,212,170,0.3);
-            border-radius: 10px;
-            padding: clamp(8px, 1vw, 12px);
-            margin: clamp(8px, 1vw, 12px) 0;
-            font-size: clamp(8px, 0.9vw, 11px);
-            color: #00D4AA;
-        }
-
-        /* Stat Cards */
         .stat-card {
             background: rgba(255,255,255,0.05);
             border: 1px solid rgba(255,255,255,0.1);
@@ -368,7 +248,6 @@
             letter-spacing: 1px;
         }
 
-        /* Feature Cards */
         .feature-card {
             background: rgba(255,255,255,0.03);
             border: 1px solid rgba(255,255,255,0.08);
@@ -412,7 +291,6 @@
             line-height: 1.6;
         }
 
-        /* Floating Elements */
         .floating-element {
             position: absolute;
             opacity: 0.04;
@@ -424,7 +302,7 @@
             pointer-events: none;
         }
 
-        .float-rupee {
+        .float-icon {
             top: 10%;
             right: 5%;
         }
@@ -438,7 +316,6 @@
             pointer-events: none;
         }
 
-        /* Navigation Dots */
         .nav-dots {
             position: fixed;
             right: clamp(10px, 2vw, 30px);
@@ -471,7 +348,6 @@
             background: rgba(255,255,255,0.5);
         }
 
-        /* Progress Bar */
         .progress-bar {
             position: fixed;
             top: 0;
@@ -482,7 +358,6 @@
             transition: width 0.6s cubic-bezier(0.76, 0, 0.24, 1);
         }
 
-        /* Scroll Indicator */
         .scroll-indicator {
             position: fixed;
             bottom: clamp(15px, 2.5vw, 30px);
@@ -518,7 +393,6 @@
             50% { transform: translateX(-50%) translateY(10px); }
         }
 
-        /* Animations */
         .animate-in {
             opacity: 0;
             transform: translateY(40px);
@@ -573,18 +447,6 @@
             transform: translateX(0);
         }
 
-        .animate-rotate {
-            opacity: 0;
-            transform: rotate(-10deg) scale(0.8);
-            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .slide.active .animate-rotate {
-            opacity: 1;
-            transform: rotate(0) scale(1);
-        }
-
-        /* Chart Bars */
         .chart-bars {
             display: flex;
             align-items: flex-end;
@@ -600,13 +462,11 @@
             min-width: 12px;
         }
 
-        /* Comparison */
         .comparison-box {
             border-radius: clamp(12px, 1.5vw, 20px);
             padding: clamp(20px, 3vw, 40px);
         }
 
-        /* Team Section */
         .team-grid {
             display: flex;
             gap: clamp(20px, 3vw, 50px);
@@ -642,7 +502,6 @@
             color: white;
         }
 
-        /* Highlight box */
         .highlight-box {
             background: rgba(255,107,53,0.08);
             border-left: 3px solid var(--accent);
@@ -651,7 +510,6 @@
             margin: clamp(12px, 1.5vw, 20px) 0;
         }
 
-        /* Impact */
         .impact-row {
             display: flex;
             gap: clamp(20px, 3vw, 40px);
@@ -690,7 +548,6 @@
             margin: clamp(8px, 1.2vw, 16px) 0;
         }
 
-        /* Feature List */
         .feature-list {
             list-style: none;
             padding: 0;
@@ -722,33 +579,29 @@
             border-bottom-color: rgba(0,0,0,0.06);
         }
 
-        /* Circular Progress */
         .circular-progress {
-            width: clamp(80px, 10vw, 120px);
-            height: clamp(80px, 10vw, 120px);
+            width: clamp(120px, 15vw, 200px);
+            height: clamp(120px, 15vw, 200px);
             border-radius: 50%;
-            background: conic-gradient(var(--accent) 0deg, var(--accent) 252deg, rgba(255,255,255,0.1) 252deg);
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto clamp(8px, 1.2vw, 16px);
+            position: relative;
         }
 
         .circular-progress-inner {
-            width: 75%;
-            height: 75%;
+            width: 70%;
+            height: 70%;
             border-radius: 50%;
-            background: #0a0a0a;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(18px, 2.2vw, 28px);
             font-weight: 700;
-            color: white;
         }
 
-        /* Transition overlay */
         .transition-overlay {
             position: fixed;
             top: 0;
@@ -783,62 +636,6 @@
             100% { transform: scaleY(0); transform-origin: top; }
         }
 
-        /* Notification Card */
-        .notif-card {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: clamp(10px, 1.2vw, 16px);
-            padding: clamp(12px, 1.5vw, 20px);
-            display: flex;
-            gap: clamp(8px, 1.2vw, 14px);
-            align-items: flex-start;
-            margin: clamp(8px, 1vw, 12px) 0;
-        }
-
-        .notif-icon {
-            width: clamp(28px, 3vw, 40px);
-            height: clamp(28px, 3vw, 40px);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: clamp(14px, 1.5vw, 20px);
-            flex-shrink: 0;
-        }
-
-        .notif-content h4 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(12px, 1.2vw, 15px);
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        .notif-content p {
-            font-size: clamp(10px, 1vw, 13px);
-            opacity: 0.6;
-            line-height: 1.5;
-        }
-
-        /* Spend visualization */
-        .spend-visual {
-            display: flex;
-            gap: 4px;
-            flex-wrap: wrap;
-            max-width: clamp(200px, 30vw, 440px);
-        }
-
-        .spend-block {
-            width: clamp(12px, 1.5vw, 20px);
-            height: clamp(12px, 1.5vw, 20px);
-            border-radius: 3px;
-            background: rgba(255,255,255,0.06);
-        }
-
-        .spend-block.active { background: var(--accent); }
-        .spend-block.warning { background: var(--red); }
-        .spend-block.safe { background: var(--accent2); }
-
-        /* Gradient text */
         .gradient-text {
             background: linear-gradient(135deg, var(--accent), var(--accent3));
             -webkit-background-clip: text;
@@ -853,7 +650,6 @@
             background-clip: text;
         }
 
-        /* Marquee */
         .marquee {
             overflow: hidden;
             white-space: nowrap;
@@ -885,8 +681,6 @@
             50% { transform: scale(1.05); opacity: 0.8; }
         }
 
-        .pulse { animation: pulse 2s infinite; }
-
         @keyframes float {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-15px); }
@@ -894,7 +688,6 @@
 
         .float-anim { animation: float 3s ease-in-out infinite; }
 
-        /* Timeline */
         .timeline {
             position: relative;
             padding-left: 30px;
@@ -941,64 +734,70 @@
             color: rgba(255,255,255,0.5);
         }
 
-        /* Competitor Table */
-        .compare-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
+        .pie-chart {
+            width: clamp(180px, 22vw, 280px);
+            height: clamp(180px, 22vw, 280px);
+            border-radius: 50%;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
         }
 
-        .compare-table th,
-        .compare-table td {
-            padding: clamp(8px, 1.2vw, 14px) clamp(10px, 1.5vw, 18px);
-            text-align: left;
+        .pie-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: clamp(12px, 2vw, 20px);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             font-size: clamp(11px, 1.1vw, 14px);
-            border-bottom: 1px solid rgba(0,0,0,0.06);
         }
 
-        .compare-table th {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 600;
-            font-size: clamp(10px, 1vw, 12px);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            opacity: 0.5;
+        .legend-color {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
         }
 
-        .compare-table .highlight-col {
-            background: rgba(255,107,53,0.06);
-            font-weight: 600;
-        }
-
-        /* Revenue Card */
-        .revenue-card {
-            background: rgba(255,255,255,0.06);
+        .notif-card {
+            background: rgba(255,255,255,0.05);
             border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 16px;
-            padding: clamp(16px, 2vw, 24px);
-            text-align: center;
+            border-radius: clamp(10px, 1.2vw, 16px);
+            padding: clamp(12px, 1.5vw, 20px);
+            display: flex;
+            gap: clamp(8px, 1.2vw, 14px);
+            align-items: flex-start;
+            margin: clamp(8px, 1vw, 12px) 0;
         }
 
-        .revenue-icon {
-            font-size: clamp(28px, 3vw, 40px);
-            margin-bottom: 10px;
+        .notif-icon {
+            width: clamp(28px, 3vw, 40px);
+            height: clamp(28px, 3vw, 40px);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(14px, 1.5vw, 20px);
+            flex-shrink: 0;
         }
 
-        .revenue-title {
+        .notif-content h4 {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(13px, 1.3vw, 16px);
+            font-size: clamp(12px, 1.2vw, 15px);
             font-weight: 600;
-            color: white;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
-        .revenue-desc {
+        .notif-content p {
             font-size: clamp(10px, 1vw, 13px);
-            color: rgba(255,255,255,0.5);
+            opacity: 0.6;
             line-height: 1.5;
         }
 
-        /* Responsive */
         @media (max-width: 1024px) {
             .grid-4 { grid-template-columns: repeat(2, 1fr); }
         }
@@ -1017,16 +816,13 @@
             .nav-dots { right: 8px; gap: 4px; }
             .nav-dot { width: 6px; height: 6px; }
             .nav-dot.active { height: 18px; }
-            .phone-mockup { width: 180px; height: 360px; }
             .team-grid { gap: 16px; }
-            .compare-table th, .compare-table td { padding: 6px 8px; font-size: 10px; }
             .slide-content { max-width: 100%; }
         }
 
         @media (max-width: 480px) {
             .grid-4 { grid-template-columns: 1fr; }
             .grid-3 { grid-template-columns: 1fr; }
-            .phone-mockup { width: 160px; height: 320px; }
             h1 { letter-spacing: -1px; }
             h2 { letter-spacing: -1px; }
         }
@@ -1037,7 +833,6 @@
             .large-title { font-size: clamp(22px, 3.5vw, 50px); }
         }
 
-        /* Scrollbar hiding for overflow slides */
         .slide::-webkit-scrollbar { width: 0; }
         .slide { scrollbar-width: none; }
     </style>
@@ -1065,341 +860,252 @@
 
         <!-- SLIDE 1: Title -->
         <div class="slide slide-1 active" data-slide="0">
-            <div class="floating-element light-text float-rupee">₹</div>
+            <div class="floating-element light-text float-icon">📚</div>
             <div class="blob" style="width:min(400px,50vw);height:min(400px,50vw);background:var(--accent);top:-10%;right:-5%;"></div>
             <div class="blob" style="width:min(300px,40vw);height:min(300px,40vw);background:var(--accent3);bottom:-10%;left:-5%;"></div>
             <div class="marquee">
-                <div class="marquee-inner light-text">SPEND WISE · SAVE MORE · SPEND WISE · SAVE MORE · SPEND WISE · SAVE MORE · </div>
+                <div class="marquee-inner light-text">ONLINE · CLASSROOM · BLENDED · LEARNING · ONLINE · CLASSROOM · BLENDED · </div>
             </div>
-            <span class="slide-number light-text">01 / 19</span>
+            <span class="slide-number light-text">01 / 16</span>
             <div class="slide-content" style="text-align:center;">
                 <div class="animate-in delay-1">
-                    <span class="tag tag-outline-light">Digital Wireframing Project</span>
+                    <span class="tag tag-outline-light">Research Paper Presentation</span>
                 </div>
                 <h1 class="mega-title light-text animate-in delay-2" style="margin-bottom:16px;">
-                    Spend<span class="accent-text">Wise</span>
+                    Online vs<br><span class="accent-text">Classroom</span>
                 </h1>
-                <p class="body-text light-text animate-in delay-3" style="max-width:600px;margin:0 auto 24px;">
-                    Your Personal Financial Bot That Makes Every Rupee Count
+                <p class="body-text light-text animate-in delay-3" style="max-width:700px;margin:0 auto 24px;">
+                    Effectiveness of Online Resources vs Classroom Teaching on Student Learning Outcomes
                 </p>
                 <div class="animate-in delay-4">
                     <div class="emoji-row" style="justify-content:center;">
-                        <span>💸</span><span>📊</span><span>🎯</span><span>💪</span>
+                        <span>💻</span><span>📖</span><span>🎓</span><span>🧠</span>
                     </div>
+                </div>
+                <div class="animate-in delay-5" style="margin-top:24px;">
+                    <p class="small-text light-text" style="letter-spacing:2px;">
+                        SGT UNIVERSITY · DEPARTMENT OF ENGINEERING
+                    </p>
                 </div>
             </div>
         </div>
 
-        <!-- SLIDE 2: The Problem - UPI Overspending -->
+        <!-- SLIDE 2: Abstract -->
         <div class="slide slide-2" data-slide="1">
-            <div class="blob" style="width:min(500px,60vw);height:min(500px,60vw);background:var(--red);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
-            <span class="slide-number light-text">02 / 19</span>
+            <div class="blob" style="width:min(500px,60vw);height:min(500px,60vw);background:var(--accent3);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+            <span class="slide-number light-text">02 / 16</span>
             <div class="slide-content">
                 <div class="grid-2">
                     <div>
-                        <span class="tag tag-filled animate-in delay-1">The Problem</span>
+                        <span class="tag tag-filled animate-in delay-1">Abstract</span>
                         <h2 class="large-title light-text animate-in delay-2">
-                            UPI Made Spending <span class="red-text">Too Easy.</span>
+                            The <span class="accent-text">Study</span> at a Glance.
                         </h2>
                         <div class="divider animate-in delay-3"></div>
                         <p class="body-text light-text animate-in delay-3">
-                            We tap, scan, and pay without thinking. The money leaves silently. No friction. No pain. <strong>No awareness.</strong>
+                            Examining the relative effectiveness of <strong>online resources</strong> and <strong>traditional classroom teaching</strong> on student learning outcomes in higher education.
                         </p>
-                        <div class="highlight-box animate-in delay-4" style="border-left-color:var(--red);background:rgba(255,59,59,0.08);">
+                        <div class="highlight-box animate-in delay-4">
                             <p class="light-text" style="font-size:clamp(12px,1.2vw,15px);opacity:0.9;">
-                                <strong>₹78.5 Lakh Crore</strong> transacted through UPI in 2023-24. Most people have zero clue where their money went.
+                                <strong>Key Finding:</strong> A blended approach combining structured classroom sessions with quality online material is the most effective model.
                             </p>
                         </div>
                     </div>
                     <div class="animate-scale delay-3" style="text-align:center;">
-                        <span class="emoji-large">😰</span>
+                        <span class="emoji-large">🎯</span>
                         <div class="stat-card" style="margin-bottom:clamp(8px,1.2vw,16px);">
-                            <div class="stat-number red-text">73%</div>
-                            <div class="stat-label light-text">Of UPI Users Overspend Monthly</div>
+                            <div class="stat-number accent-text">150+</div>
+                            <div class="stat-label light-text">Students Surveyed</div>
+                        </div>
+                        <div class="stat-card" style="margin-bottom:clamp(8px,1.2vw,16px);">
+                            <div class="stat-number accent2-text">3</div>
+                            <div class="stat-label light-text">Dimensions Analyzed</div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-number accent-text">₹0</div>
-                            <div class="stat-label light-text">Is What Most People Save</div>
+                            <div class="stat-number accent3-text">Delhi NCR</div>
+                            <div class="stat-label light-text">Research Region</div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- SLIDE 3: Cash vs UPI Psychology -->
+        <!-- SLIDE 3: Introduction -->
         <div class="slide slide-3" data-slide="2">
-            <span class="slide-number dark-text">03 / 19</span>
+            <span class="slide-number dark-text">03 / 16</span>
             <div class="slide-content">
                 <div style="text-align:center;margin-bottom:clamp(16px,3vw,40px);">
-                    <span class="tag tag-outline-dark animate-in delay-1">The Psychology</span>
+                    <span class="tag tag-outline-dark animate-in delay-1">Introduction</span>
                     <h2 class="large-title dark-text animate-in delay-2">
-                        Cash <span class="accent-text">Hurts.</span> UPI <span style="opacity:0.3;">Doesn't.</span>
+                        Two Worlds of <span class="accent-text">Learning.</span>
                     </h2>
                 </div>
                 <div class="grid-2">
                     <div class="comparison-box animate-left delay-3" style="background:rgba(0,212,170,0.06);border:2px solid rgba(0,212,170,0.2);">
-                        <span style="font-size:clamp(30px,4vw,50px);">💵</span>
-                        <h3 class="dark-text" style="font-size:clamp(18px,2.2vw,28px);margin:12px 0 8px;">Cash Payment</h3>
+                        <span style="font-size:clamp(30px,4vw,50px);">💻</span>
+                        <h3 class="dark-text" style="font-size:clamp(18px,2.2vw,28px);margin:12px 0 8px;">Online Learning</h3>
                         <p class="dark-text body-text">
-                            Your brain <strong>registers the loss</strong>. You physically see money leaving. It creates "pain of paying."
+                            Video lectures, learning platforms, and digital notes — <strong>flexible, accessible</strong>, and self-paced.
                         </p>
-                        <div class="chart-bars">
-                            <div class="chart-bar" style="height:30%;background:var(--accent2);"></div>
-                            <div class="chart-bar" style="height:45%;background:var(--accent2);"></div>
-                            <div class="chart-bar" style="height:35%;background:var(--accent2);"></div>
-                            <div class="chart-bar" style="height:25%;background:var(--accent2);"></div>
-                            <div class="chart-bar" style="height:40%;background:var(--accent2);"></div>
-                            <div class="chart-bar" style="height:20%;background:var(--accent2);"></div>
-                            <div class="chart-bar" style="height:30%;background:var(--accent2);"></div>
-                        </div>
-                        <p class="small-text dark-text" style="text-align:center;">Controlled spending ✓</p>
+                        <ul style="margin-top:12px;list-style:none;padding:0;">
+                            <li class="dark-text" style="padding:4px 0;font-size:clamp(11px,1.1vw,14px);opacity:0.7;">✓ Anytime, anywhere</li>
+                            <li class="dark-text" style="padding:4px 0;font-size:clamp(11px,1.1vw,14px);opacity:0.7;">✓ Repeatable content</li>
+                            <li class="dark-text" style="padding:4px 0;font-size:clamp(11px,1.1vw,14px);opacity:0.7;">✓ Diverse materials</li>
+                        </ul>
                     </div>
-                    <div class="comparison-box animate-right delay-3" style="background:rgba(255,59,59,0.04);border:2px solid rgba(255,59,59,0.15);">
-                        <span style="font-size:clamp(30px,4vw,50px);">📱</span>
-                        <h3 class="dark-text" style="font-size:clamp(18px,2.2vw,28px);margin:12px 0 8px;">UPI Payment</h3>
+                    <div class="comparison-box animate-right delay-3" style="background:rgba(255,107,53,0.06);border:2px solid rgba(255,107,53,0.2);">
+                        <span style="font-size:clamp(30px,4vw,50px);">🏫</span>
+                        <h3 class="dark-text" style="font-size:clamp(18px,2.2vw,28px);margin:12px 0 8px;">Classroom Teaching</h3>
                         <p class="dark-text body-text">
-                            A quick tap and done. No physical loss. Brain <strong>doesn't register pain</strong>. You keep spending.
+                            Face-to-face instruction with <strong>real-time interaction</strong>, immediate feedback, and discipline.
                         </p>
-                        <div class="chart-bars">
-                            <div class="chart-bar" style="height:50%;background:var(--red);"></div>
-                            <div class="chart-bar" style="height:70%;background:var(--red);"></div>
-                            <div class="chart-bar" style="height:90%;background:var(--red);"></div>
-                            <div class="chart-bar" style="height:65%;background:var(--red);"></div>
-                            <div class="chart-bar" style="height:85%;background:var(--red);"></div>
-                            <div class="chart-bar" style="height:95%;background:var(--red);"></div>
-                            <div class="chart-bar" style="height:100%;background:var(--red);"></div>
-                        </div>
-                        <p class="small-text dark-text" style="text-align:center;">Reckless overspending ✗</p>
+                        <ul style="margin-top:12px;list-style:none;padding:0;">
+                            <li class="dark-text" style="padding:4px 0;font-size:clamp(11px,1.1vw,14px);opacity:0.7;">✓ Live interaction</li>
+                            <li class="dark-text" style="padding:4px 0;font-size:clamp(11px,1.1vw,14px);opacity:0.7;">✓ Instant doubts cleared</li>
+                            <li class="dark-text" style="padding:4px 0;font-size:clamp(11px,1.1vw,14px);opacity:0.7;">✓ Peer discussion</li>
+                        </ul>
                     </div>
+                </div>
+                <div class="animate-in delay-5" style="text-align:center;margin-top:clamp(16px,2.5vw,30px);">
+                    <p class="dark-text body-text" style="max-width:700px;margin:0 auto;">
+                        <strong>Research Question:</strong> To what extent are online resources as effective as classroom teaching in supporting student learning outcomes?
+                    </p>
                 </div>
             </div>
         </div>
 
-        <!-- SLIDE 4: The Brutal Truth -->
+        <!-- SLIDE 4: Objectives -->
         <div class="slide slide-4" data-slide="3">
-            <div class="blob" style="width:min(600px,70vw);height:min(600px,70vw);background:var(--red);top:-20%;right:-15%;"></div>
-            <span class="slide-number light-text">04 / 19</span>
+            <div class="blob" style="width:min(400px,50vw);height:min(400px,50vw);background:var(--accent);top:-10%;right:10%;"></div>
+            <span class="slide-number light-text">04 / 16</span>
             <div class="slide-content" style="text-align:center;">
-                <span class="tag tag-filled animate-in delay-1" style="background:var(--red);">Brutal Truth</span>
+                <span class="tag tag-outline-light animate-in delay-1">Objectives</span>
                 <h1 class="mega-title light-text animate-in delay-2" style="margin-bottom:20px;">
-                    You're <span class="red-text">Bleeding</span><br>Money.
+                    Three <span class="accent-text">Dimensions.</span>
                 </h1>
-                <div class="animate-in delay-3" style="max-width:700px;margin:0 auto;">
-                    <p class="body-text light-text" style="margin-bottom:24px;">
-                        That ₹30 chai. That ₹99 subscription. That ₹250 "quick bite." 
-                        End of month? <strong>₹15,000 gone.</strong>
-                    </p>
-                </div>
-                <div class="impact-row animate-in delay-4" style="justify-content:center;max-width:800px;margin:0 auto;">
-                    <div class="impact-item">
-                        <div class="impact-number red-text">₹847</div>
-                        <div class="impact-label light-text">Daily untracked UPI spend</div>
-                    </div>
-                    <div class="impact-item">
-                        <div class="impact-number red-text">25K+</div>
-                        <div class="impact-label light-text">Monthly waste on "small" buys</div>
-                    </div>
-                    <div class="impact-item">
-                        <div class="impact-number red-text">3L+</div>
-                        <div class="impact-label light-text">Yearly savings lost</div>
-                    </div>
-                </div>
-                <div class="animate-in delay-5" style="margin-top:24px;">
-                    <div class="spend-visual" style="margin:0 auto;">
-                        <div class="spend-block warning"></div>
-                        <div class="spend-block warning"></div>
-                        <div class="spend-block warning"></div>
-                        <div class="spend-block warning"></div>
-                        <div class="spend-block warning"></div>
-                        <div class="spend-block warning"></div>
-                        <div class="spend-block warning"></div>
-                        <div class="spend-block active"></div>
-                        <div class="spend-block active"></div>
-                        <div class="spend-block active"></div>
-                        <div class="spend-block"></div>
-                        <div class="spend-block"></div>
-                        <div class="spend-block"></div>
-                        <div class="spend-block"></div>
-                        <div class="spend-block"></div>
-                        <div class="spend-block"></div>
-                        <div class="spend-block"></div>
-                        <div class="spend-block"></div>
-                        <div class="spend-block"></div>
-                        <div class="spend-block"></div>
-                    </div>
-                    <p class="small-text light-text" style="margin-top:10px;">
-                        🟥 Overspent &nbsp; 🟧 At limit &nbsp; ⬛ Remaining
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- SLIDE 5: Introducing SpendWise -->
-        <div class="slide slide-5" data-slide="4">
-            <div class="blob" style="width:min(400px,50vw);height:min(400px,50vw);background:var(--accent2);bottom:-10%;right:10%;"></div>
-            <div class="blob" style="width:min(300px,40vw);height:min(300px,40vw);background:var(--accent);top:-8%;left:20%;"></div>
-            <span class="slide-number light-text">05 / 19</span>
-            <div class="slide-content" style="text-align:center;">
-                <span class="tag tag-outline-light animate-in delay-1">The Solution</span>
-                <h1 class="mega-title animate-in delay-2">
-                    <span class="gradient-text">SpendWise</span>
-                </h1>
-                <p class="body-text light-text animate-in delay-3" style="max-width:650px;margin:16px auto 32px;">
-                    A personal financial bot that brings the <strong>"pain of paying"</strong> back to digital transactions. 
-                    Tracks, warns, motivates, and reports — so you never lose control again.
+                <p class="body-text light-text animate-in delay-3" style="max-width:650px;margin:0 auto clamp(20px,3vw,40px);">
+                    Comparing online vs classroom teaching across the metrics that matter most.
                 </p>
                 <div class="grid-3 animate-in delay-4">
                     <div class="stat-card">
-                        <span style="font-size:clamp(24px,3vw,36px);">📊</span>
-                        <h3 class="light-text" style="font-size:clamp(14px,1.4vw,18px);margin-top:10px;">Smart Tracking</h3>
-                        <p class="small-text light-text">Daily, weekly, monthly breakdown</p>
+                        <span style="font-size:clamp(28px,3.5vw,48px);">📊</span>
+                        <h3 class="light-text" style="font-size:clamp(15px,1.6vw,20px);margin-top:10px;">Academic Performance</h3>
+                        <p class="small-text light-text">Grades, test scores, and knowledge retention</p>
                     </div>
                     <div class="stat-card">
-                        <span style="font-size:clamp(24px,3vw,36px);">⚠️</span>
-                        <h3 class="light-text" style="font-size:clamp(14px,1.4vw,18px);margin-top:10px;">Limit Warnings</h3>
-                        <p class="small-text light-text">Alerts when crossing limits</p>
+                        <span style="font-size:clamp(28px,3.5vw,48px);">🎯</span>
+                        <h3 class="light-text" style="font-size:clamp(15px,1.6vw,20px);margin-top:10px;">Engagement</h3>
+                        <p class="small-text light-text">Attention, participation, and motivation</p>
                     </div>
                     <div class="stat-card">
-                        <span style="font-size:clamp(24px,3vw,36px);">💪</span>
-                        <h3 class="light-text" style="font-size:clamp(14px,1.4vw,18px);margin-top:10px;">Motivation Engine</h3>
-                        <p class="small-text light-text">Personalized motivation</p>
+                        <span style="font-size:clamp(28px,3.5vw,48px);">😊</span>
+                        <h3 class="light-text" style="font-size:clamp(15px,1.6vw,20px);margin-top:10px;">Satisfaction</h3>
+                        <p class="small-text light-text">Overall student perception and experience</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- SLIDE 6: Core Features -->
-        <div class="slide slide-6" data-slide="5">
-            <span class="slide-number dark-text">06 / 19</span>
+        <!-- SLIDE 5: Literature Review -->
+        <div class="slide slide-5" data-slide="4">
+            <div class="blob" style="width:min(400px,50vw);height:min(400px,50vw);background:var(--accent2);bottom:-10%;right:10%;"></div>
+            <span class="slide-number light-text">05 / 16</span>
             <div class="slide-content">
                 <div class="grid-2">
                     <div>
-                        <span class="tag tag-outline-dark animate-in delay-1">Core Features</span>
-                        <h2 class="large-title dark-text animate-in delay-2">
-                            Everything You Need. <span class="accent-text">Nothing You Don't.</span>
-                        </h2>
-                        <div class="divider animate-in delay-3"></div>
-                        <ul class="feature-list feature-list-dark animate-in delay-4">
-                            <li><span class="check">✓</span> <span class="dark-text">Real-time spending dashboard</span></li>
-                            <li><span class="check">✓</span> <span class="dark-text">Daily & monthly spend reports</span></li>
-                            <li><span class="check">✓</span> <span class="dark-text">Remaining balance at a glance</span></li>
-                            <li><span class="check">✓</span> <span class="dark-text">Custom spending limits</span></li>
-                            <li><span class="check">✓</span> <span class="dark-text">Smart warnings near limits</span></li>
-                            <li><span class="check">✓</span> <span class="dark-text">AI-powered motivation</span></li>
-                            <li><span class="check">✓</span> <span class="dark-text">Category-wise breakdown</span></li>
-                            <li><span class="check">✓</span> <span class="dark-text">End-of-day push notifications</span></li>
-                        </ul>
-                    </div>
-                    <div class="animate-scale delay-3">
-                        <div class="phone-mockup phone-mockup-light">
-                            <div class="phone-notch" style="background:#fff;"></div>
-                            <div class="phone-screen">
-                                <div class="app-header dark-text" style="color:#0a0a0a;">SpendWise</div>
-                                <div class="balance-display dark-text" style="color:#0a0a0a;">₹12,450</div>
-                                <div class="balance-label dark-text">Remaining this month</div>
-                                <div class="spend-bar" style="background:rgba(0,0,0,0.08);">
-                                    <div class="spend-bar-fill" style="width:68%;background:var(--accent);"></div>
-                                </div>
-                                <div style="display:flex;justify-content:space-between;font-size:clamp(7px,0.8vw,10px);margin-bottom:12px;color:#0a0a0a;opacity:0.5;">
-                                    <span>₹27,550 spent</span>
-                                    <span>₹40,000 limit</span>
-                                </div>
-                                <div class="warning-banner" style="background:rgba(255,107,53,0.1);border-color:rgba(255,107,53,0.3);color:var(--accent);">
-                                    ⚡ ₹1,200 spent today. Limit: ₹1,300
-                                </div>
-                                <div class="spend-item spend-item-light" style="color:#0a0a0a;">
-                                    <div style="display:flex;align-items:center;">
-                                        <div class="spend-icon" style="background:rgba(255,107,53,0.1);">🍕</div>
-                                        <div><div style="font-weight:600;">Zomato</div><div style="font-size:clamp(7px,0.7vw,10px);opacity:0.4;">Food</div></div>
-                                    </div>
-                                    <div style="font-weight:700;color:var(--red);">-₹386</div>
-                                </div>
-                                <div class="spend-item spend-item-light" style="color:#0a0a0a;">
-                                    <div style="display:flex;align-items:center;">
-                                        <div class="spend-icon" style="background:rgba(123,97,255,0.1);">🚗</div>
-                                        <div><div style="font-weight:600;">Uber</div><div style="font-size:clamp(7px,0.7vw,10px);opacity:0.4;">Transport</div></div>
-                                    </div>
-                                    <div style="font-weight:700;color:var(--red);">-₹245</div>
-                                </div>
-                                <div class="spend-item spend-item-light" style="color:#0a0a0a;">
-                                    <div style="display:flex;align-items:center;">
-                                        <div class="spend-icon" style="background:rgba(0,212,170,0.1);">☕</div>
-                                        <div><div style="font-weight:600;">Starbucks</div><div style="font-size:clamp(7px,0.7vw,10px);opacity:0.4;">Drinks</div></div>
-                                    </div>
-                                    <div style="font-weight:700;color:var(--red);">-₹450</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- SLIDE 7: Smart Reports -->
-        <div class="slide slide-7" data-slide="6">
-            <div class="blob" style="width:min(400px,50vw);height:min(400px,50vw);background:var(--accent3);top:20%;left:-10%;"></div>
-            <span class="slide-number light-text">07 / 19</span>
-            <div class="slide-content">
-                <div class="grid-2">
-                    <div class="animate-scale delay-2">
-                        <div class="phone-mockup">
-                            <div class="phone-notch" style="background:#1a1a1a;"></div>
-                            <div class="phone-screen">
-                                <div class="app-header light-text" style="opacity:0.5;">Daily Report · 14 Jan</div>
-                                <div style="text-align:center;margin:8px 0;">
-                                    <div class="circular-progress">
-                                        <div class="circular-progress-inner">70%</div>
-                                    </div>
-                                    <div style="font-size:clamp(8px,0.9vw,11px);color:rgba(255,255,255,0.4);">of daily limit used</div>
-                                </div>
-                                <div style="display:flex;gap:6px;margin:12px 0;">
-                                    <div style="flex:1;background:rgba(255,255,255,0.05);border-radius:10px;padding:10px;text-align:center;">
-                                        <div style="font-size:clamp(14px,1.6vw,18px);font-weight:700;color:white;font-family:'Space Grotesk';">₹910</div>
-                                        <div style="font-size:clamp(7px,0.7vw,9px);color:rgba(255,255,255,0.4);">Spent</div>
-                                    </div>
-                                    <div style="flex:1;background:rgba(255,255,255,0.05);border-radius:10px;padding:10px;text-align:center;">
-                                        <div style="font-size:clamp(14px,1.6vw,18px);font-weight:700;color:var(--accent2);font-family:'Space Grotesk';">₹390</div>
-                                        <div style="font-size:clamp(7px,0.7vw,9px);color:rgba(255,255,255,0.4);">Left</div>
-                                    </div>
-                                </div>
-                                <div class="chart-bars" style="height:50px;">
-                                    <div class="chart-bar" style="height:80%;background:var(--accent);border-radius:3px;"></div>
-                                    <div class="chart-bar" style="height:50%;background:var(--accent3);border-radius:3px;"></div>
-                                    <div class="chart-bar" style="height:30%;background:var(--accent2);border-radius:3px;"></div>
-                                    <div class="chart-bar" style="height:60%;background:var(--accent);border-radius:3px;"></div>
-                                    <div class="chart-bar" style="height:20%;background:var(--accent2);border-radius:3px;"></div>
-                                </div>
-                                <div class="motivate-banner">
-                                    💪 You saved ₹390 today. That's ₹11,700/month!
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <span class="tag tag-outline-light animate-in delay-1">Smart Reports</span>
+                        <span class="tag tag-outline-light animate-in delay-1">Literature Review</span>
                         <h2 class="large-title light-text animate-in delay-2">
-                            Reports That <span class="accent3-text">Actually</span> Make Sense.
+                            What Past <span class="accent2-text">Research</span> Says.
                         </h2>
-                        <div class="divider animate-in delay-3" style="background:var(--accent3);"></div>
+                        <div class="divider animate-in delay-3" style="background:var(--accent2);"></div>
+                        <p class="body-text light-text animate-in delay-3" style="margin-bottom:16px;">
+                            Two decades of research show <strong>mixed results</strong> — but reveal a clear pattern.
+                        </p>
                         <div class="notif-card animate-in delay-4">
-                            <div class="notif-icon" style="background:rgba(255,107,53,0.15);">📋</div>
+                            <div class="notif-icon" style="background:rgba(255,107,53,0.15);">📚</div>
                             <div class="notif-content">
-                                <h4 class="light-text">End-of-Day Summary</h4>
-                                <p class="light-text">Pushed every night at 10 PM</p>
+                                <h4 class="light-text">Classroom Slightly Wins</h4>
+                                <p class="light-text">Higher test scores & deeper understanding due to live interaction</p>
                             </div>
                         </div>
                         <div class="notif-card animate-in delay-5">
-                            <div class="notif-icon" style="background:rgba(123,97,255,0.15);">📊</div>
+                            <div class="notif-icon" style="background:rgba(0,212,170,0.15);">💻</div>
                             <div class="notif-content">
-                                <h4 class="light-text">Weekly Analysis</h4>
-                                <p class="light-text">Trends & comparison with previous weeks</p>
+                                <h4 class="light-text">Online Has Strengths</h4>
+                                <p class="light-text">Self-paced, flexible, and excellent for revision</p>
                             </div>
                         </div>
                         <div class="notif-card animate-in delay-6">
-                            <div class="notif-icon" style="background:rgba(0,212,170,0.15);">📈</div>
+                            <div class="notif-icon" style="background:rgba(123,97,255,0.15);">🌟</div>
                             <div class="notif-content">
-                                <h4 class="light-text">Monthly Report Card</h4>
-                                <p class="light-text">Financial health score + recommendations</p>
+                                <h4 class="light-text">Blended Wins Overall</h4>
+                                <p class="light-text">Best results when both methods are combined strategically</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animate-scale delay-4">
+                        <div class="stat-card">
+                            <h3 class="light-text" style="font-size:clamp(14px,1.5vw,18px);margin-bottom:12px;">Research Gap</h3>
+                            <p class="small-text light-text" style="opacity:0.8;line-height:1.7;">
+                                Few <strong style="color:var(--accent);">India-specific studies</strong> compare both modes systematically across performance, engagement, and satisfaction together.
+                            </p>
+                            <div style="height:1px;background:rgba(255,255,255,0.1);margin:16px 0;"></div>
+                            <p class="small-text light-text" style="opacity:0.6;">
+                                Indian universities have unique infrastructure, digital literacy levels, and cultural expectations — motivating this study.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: Methodology -->
+        <div class="slide slide-6" data-slide="5">
+            <span class="slide-number dark-text">06 / 16</span>
+            <div class="slide-content">
+                <div style="text-align:center;margin-bottom:clamp(16px,3vw,40px);">
+                    <span class="tag tag-outline-dark animate-in delay-1">Methodology</span>
+                    <h2 class="large-title dark-text animate-in delay-2">
+                        How We <span class="gradient-text">Did It.</span>
+                    </h2>
+                </div>
+                <div class="grid-4 animate-in delay-3">
+                    <div class="feature-card feature-card-light">
+                        <div class="feature-icon" style="background:rgba(255,107,53,0.1);">📋</div>
+                        <div class="feature-title dark-text">Design</div>
+                        <div class="feature-desc dark-text">Quantitative descriptive survey research</div>
+                    </div>
+                    <div class="feature-card feature-card-light">
+                        <div class="feature-icon" style="background:rgba(123,97,255,0.1);">👥</div>
+                        <div class="feature-title dark-text">Sample</div>
+                        <div class="feature-desc dark-text">150+ undergrad students, Delhi NCR universities</div>
+                    </div>
+                    <div class="feature-card feature-card-light">
+                        <div class="feature-icon" style="background:rgba(0,212,170,0.1);">📱</div>
+                        <div class="feature-title dark-text">Tool</div>
+                        <div class="feature-desc dark-text">Structured questionnaire with 5-point Likert scale</div>
+                    </div>
+                    <div class="feature-card feature-card-light">
+                        <div class="feature-icon" style="background:rgba(255,59,59,0.1);">📊</div>
+                        <div class="feature-title dark-text">Analysis</div>
+                        <div class="feature-desc dark-text">Descriptive statistics + paired comparisons</div>
+                    </div>
+                </div>
+                <div class="animate-in delay-5" style="margin-top:clamp(20px,3vw,40px);">
+                    <div style="max-width:800px;margin:0 auto;background:rgba(0,0,0,0.04);border-radius:16px;padding:clamp(16px,2vw,28px);">
+                        <h3 class="dark-text" style="font-size:clamp(14px,1.5vw,18px);margin-bottom:12px;">📝 Questionnaire Sections</h3>
+                        <div class="grid-3" style="gap:clamp(8px,1.2vw,16px);">
+                            <div>
+                                <p class="dark-text" style="font-size:clamp(11px,1.1vw,14px);font-weight:600;margin-bottom:4px;">Demographics</p>
+                                <p class="dark-text" style="font-size:clamp(10px,1vw,13px);opacity:0.6;">Age, gender, year, program</p>
+                            </div>
+                            <div>
+                                <p class="dark-text" style="font-size:clamp(11px,1.1vw,14px);font-weight:600;margin-bottom:4px;">Effectiveness Scale</p>
+                                <p class="dark-text" style="font-size:clamp(10px,1vw,13px);opacity:0.6;">Online vs classroom ratings</p>
+                            </div>
+                            <div>
+                                <p class="dark-text" style="font-size:clamp(11px,1.1vw,14px);font-weight:600;margin-bottom:4px;">Performance</p>
+                                <p class="dark-text" style="font-size:clamp(10px,1vw,13px);opacity:0.6;">Self-reported grades</p>
                             </div>
                         </div>
                     </div>
@@ -1407,573 +1113,467 @@
             </div>
         </div>
 
-        <!-- SLIDE 8: Warnings & Motivation -->
+        <!-- SLIDE 7: Results - Preferred Mode -->
+        <div class="slide slide-7" data-slide="6">
+            <div class="blob" style="width:min(400px,50vw);height:min(400px,50vw);background:var(--accent3);top:20%;left:-10%;"></div>
+            <span class="slide-number light-text">07 / 16</span>
+            <div class="slide-content">
+                <div class="grid-2">
+                    <div>
+                        <span class="tag tag-outline-light animate-in delay-1">Result 01</span>
+                        <h2 class="large-title light-text animate-in delay-2">
+                            Preferred <span class="accent-text">Learning</span> Mode.
+                        </h2>
+                        <div class="divider animate-in delay-3"></div>
+                        <p class="body-text light-text animate-in delay-3">
+                            Students were asked: <em>Which mode do you prefer most for learning?</em>
+                        </p>
+                        <div class="highlight-box animate-in delay-4">
+                            <p class="light-text" style="font-size:clamp(13px,1.3vw,16px);">
+                                <strong class="accent-text">Blended Learning won</strong> with 58% — students value both flexibility AND interaction.
+                            </p>
+                        </div>
+                        <div class="animate-in delay-5" style="margin-top:16px;">
+                            <p class="small-text light-text" style="line-height:1.8;">
+                                ✓ Online learning alone: <strong style="color:var(--accent2);">19%</strong> — least preferred<br>
+                                ✓ Classroom alone: <strong style="color:var(--accent3);">23%</strong> — strong but not dominant<br>
+                                ✓ Blended approach: <strong style="color:var(--accent);">58%</strong> — clear winner
+                            </p>
+                        </div>
+                    </div>
+                    <div class="animate-scale delay-3" style="text-align:center;">
+                        <div class="pie-chart" style="background:conic-gradient(var(--accent) 0deg 209deg, var(--accent3) 209deg 292deg, var(--accent2) 292deg 360deg);">
+                            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:55%;height:55%;background:#0a0a0a;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                                <div style="font-family:'Space Grotesk';font-size:clamp(20px,2.5vw,32px);font-weight:700;color:white;">58%</div>
+                                <div style="font-size:clamp(8px,0.9vw,11px);color:rgba(255,255,255,0.5);">Blended</div>
+                            </div>
+                        </div>
+                        <div class="pie-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:var(--accent);"></div>
+                                <span class="light-text">Blended Learning — 58%</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:var(--accent3);"></div>
+                                <span class="light-text">Classroom Teaching — 23%</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:var(--accent2);"></div>
+                                <span class="light-text">Online Learning — 19%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: Results - Effectiveness -->
         <div class="slide slide-8" data-slide="7">
-            <span class="slide-number" style="color:rgba(255,255,255,0.7);">08 / 19</span>
+            <span class="slide-number" style="color:rgba(255,255,255,0.7);">08 / 16</span>
             <div class="slide-content">
                 <div style="text-align:center;">
-                    <span class="tag animate-in delay-1" style="border:1px solid rgba(255,255,255,0.4);color:white;">The Secret Sauce</span>
+                    <span class="tag animate-in delay-1" style="border:1px solid rgba(255,255,255,0.4);color:white;">Result 02</span>
                     <h2 class="large-title animate-in delay-2" style="color:white;margin-bottom:12px;">
-                        Doesn't Just Warn.<br>It <u>Motivates</u>.
+                        Perceived <u>Effectiveness</u>.
                     </h2>
                     <p class="body-text animate-in delay-3" style="color:rgba(255,255,255,0.85);max-width:600px;margin:0 auto clamp(20px,3vw,40px);">
-                        Most apps say "You spent too much." SpendWise says "Here's how rich you'd be if you save this."
+                        Which mode do students find <strong>most effective</strong> for actual learning?
+                    </p>
+                </div>
+                <div class="grid-3 animate-in delay-4">
+                    <div style="background:rgba(255,255,255,0.12);border-radius:16px;padding:clamp(16px,2vw,30px);backdrop-filter:blur(10px);text-align:center;">
+                        <div style="font-family:'Space Grotesk';font-size:clamp(36px,5vw,64px);font-weight:700;color:white;line-height:1;">69%</div>
+                        <h3 style="color:white;font-size:clamp(14px,1.5vw,18px);margin:8px 0 6px;">Blended Learning</h3>
+                        <p style="color:rgba(255,255,255,0.75);font-size:clamp(11px,1vw,13px);line-height:1.5;">
+                            Overwhelming majority finds combined methods most effective
+                        </p>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.12);border-radius:16px;padding:clamp(16px,2vw,30px);backdrop-filter:blur(10px);text-align:center;">
+                        <div style="font-family:'Space Grotesk';font-size:clamp(36px,5vw,64px);font-weight:700;color:white;line-height:1;">18%</div>
+                        <h3 style="color:white;font-size:clamp(14px,1.5vw,18px);margin:8px 0 6px;">Classroom Only</h3>
+                        <p style="color:rgba(255,255,255,0.75);font-size:clamp(11px,1vw,13px);line-height:1.5;">
+                            Still effective for many, but limited compared to blended
+                        </p>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.12);border-radius:16px;padding:clamp(16px,2vw,30px);backdrop-filter:blur(10px);text-align:center;">
+                        <div style="font-family:'Space Grotesk';font-size:clamp(36px,5vw,64px);font-weight:700;color:white;line-height:1;">14%</div>
+                        <h3 style="color:white;font-size:clamp(14px,1.5vw,18px);margin:8px 0 6px;">Online Only</h3>
+                        <p style="color:rgba(255,255,255,0.75);font-size:clamp(11px,1vw,13px);line-height:1.5;">
+                            Considered least effective for deep understanding
+                        </p>
+                    </div>
+                </div>
+                <div class="animate-in delay-6" style="text-align:center;margin-top:clamp(20px,3vw,40px);">
+                    <p style="color:white;font-size:clamp(14px,1.5vw,18px);font-family:'Space Grotesk';font-weight:600;">
+                        🎯 Online alone <em>cannot</em> replace traditional teaching — but together, they're unbeatable.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: Results - Comparison Bar -->
+        <div class="slide slide-9" data-slide="8">
+            <span class="slide-number dark-text">09 / 16</span>
+            <div class="slide-content">
+                <div style="text-align:center;margin-bottom:clamp(16px,3vw,40px);">
+                    <span class="tag tag-outline-dark animate-in delay-1">Result 03</span>
+                    <h2 class="large-title dark-text animate-in delay-2">
+                        Student <span class="gradient-text">Preference Count.</span>
+                    </h2>
+                    <p class="body-text dark-text animate-in delay-3" style="max-width:600px;margin:0 auto;">
+                        Out of 152 students surveyed — the gap is clear and significant.
+                    </p>
+                </div>
+                <div class="animate-in delay-4" style="max-width:800px;margin:0 auto;">
+                    <div style="background:white;border-radius:20px;padding:clamp(20px,3vw,40px);box-shadow:0 10px 40px rgba(0,0,0,0.08);">
+                        <div style="display:flex;align-items:flex-end;gap:clamp(20px,4vw,60px);height:clamp(180px,25vw,300px);justify-content:center;">
+                            <div style="flex:1;max-width:140px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;">
+                                <div style="font-family:'Space Grotesk';font-size:clamp(20px,2.5vw,32px);font-weight:700;color:var(--accent);margin-bottom:8px;">88</div>
+                                <div style="height:88%;background:linear-gradient(180deg,var(--accent),#ff8f65);border-radius:8px 8px 0 0;animation:growBar 1.5s ease;"></div>
+                                <p class="dark-text" style="margin-top:10px;font-size:clamp(11px,1.1vw,14px);font-weight:600;">Blended</p>
+                            </div>
+                            <div style="flex:1;max-width:140px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;">
+                                <div style="font-family:'Space Grotesk';font-size:clamp(20px,2.5vw,32px);font-weight:700;color:var(--accent3);margin-bottom:8px;">35</div>
+                                <div style="height:35%;background:linear-gradient(180deg,var(--accent3),#a78bfa);border-radius:8px 8px 0 0;"></div>
+                                <p class="dark-text" style="margin-top:10px;font-size:clamp(11px,1.1vw,14px);font-weight:600;">Classroom</p>
+                            </div>
+                            <div style="flex:1;max-width:140px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;">
+                                <div style="font-family:'Space Grotesk';font-size:clamp(20px,2.5vw,32px);font-weight:700;color:var(--accent2);margin-bottom:8px;">29</div>
+                                <div style="height:29%;background:linear-gradient(180deg,var(--accent2),#34d399);border-radius:8px 8px 0 0;"></div>
+                                <p class="dark-text" style="margin-top:10px;font-size:clamp(11px,1.1vw,14px);font-weight:600;">Online</p>
+                            </div>
+                        </div>
+                        <div style="height:2px;background:rgba(0,0,0,0.08);margin-top:8px;"></div>
+                        <p class="dark-text" style="text-align:center;margin-top:14px;font-size:clamp(10px,1vw,13px);opacity:0.5;letter-spacing:1px;">NUMBER OF STUDENTS PREFERRING EACH MODE</p>
+                    </div>
+                </div>
+                <div class="animate-in delay-6" style="text-align:center;margin-top:clamp(16px,2vw,28px);">
+                    <p class="dark-text" style="font-size:clamp(12px,1.3vw,16px);font-weight:600;">
+                        ✨ Modern students reject single-mode education systems.
+                    </p>
+                </div>
+            </div>
+            <style>@keyframes growBar { from { height:0%; } }</style>
+        </div>
+
+        <!-- SLIDE 10: Advantages -->
+        <div class="slide slide-10" data-slide="9">
+            <div class="blob" style="width:min(400px,50vw);height:min(400px,50vw);background:var(--accent2);bottom:-10%;left:10%;"></div>
+            <span class="slide-number light-text">10 / 16</span>
+            <div class="slide-content">
+                <div style="text-align:center;margin-bottom:clamp(16px,3vw,40px);">
+                    <span class="tag tag-outline-light animate-in delay-1">Key Advantages</span>
+                    <h2 class="large-title light-text animate-in delay-2">
+                        Each Has Its <span class="accent2-text">Strengths.</span>
+                    </h2>
+                </div>
+                <div class="grid-2">
+                    <div class="animate-left delay-3">
+                        <div class="stat-card" style="text-align:left;">
+                            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+                                <span style="font-size:clamp(28px,3.5vw,42px);">💻</span>
+                                <h3 class="light-text" style="font-size:clamp(16px,1.8vw,22px);">Online Learning</h3>
+                            </div>
+                            <ul class="feature-list">
+                                <li><span class="check">✓</span> <span class="light-text">Flexible timing — <strong>89%</strong></span></li>
+                                <li><span class="check">✓</span> <span class="light-text">Easy access to materials — <strong>82%</strong></span></li>
+                                <li><span class="check">✓</span> <span class="light-text">Self-paced learning — <strong>76%</strong></span></li>
+                                <li><span class="check">✓</span> <span class="light-text">Recorded lectures for revision — <strong>71%</strong></span></li>
+                                <li><span class="check">✓</span> <span class="light-text">Cost-effectiveness — <strong>64%</strong></span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="animate-right delay-4">
+                        <div class="stat-card" style="text-align:left;">
+                            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+                                <span style="font-size:clamp(28px,3.5vw,42px);">🏫</span>
+                                <h3 class="light-text" style="font-size:clamp(16px,1.8vw,22px);">Classroom Teaching</h3>
+                            </div>
+                            <ul class="feature-list">
+                                <li><span class="check">✓</span> <span class="light-text">Face-to-face interaction — <strong>94%</strong></span></li>
+                                <li><span class="check">✓</span> <span class="light-text">Better doubt clarification — <strong>88%</strong></span></li>
+                                <li><span class="check">✓</span> <span class="light-text">Discipline and routine — <strong>73%</strong></span></li>
+                                <li><span class="check">✓</span> <span class="light-text">Group learning opportunities — <strong>67%</strong></span></li>
+                                <li><span class="check">✓</span> <span class="light-text">Live engagement & motivation</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: The Winner -->
+        <div class="slide slide-11" data-slide="10">
+            <span class="slide-number" style="color:rgba(255,255,255,0.7);">11 / 16</span>
+            <div class="slide-content">
+                <div style="text-align:center;">
+                    <span class="tag animate-in delay-1" style="background:rgba(255,255,255,0.2);color:white;">Final Verdict</span>
+                    <h2 class="large-title animate-in delay-2" style="color:white;margin-bottom:12px;">
+                        Blended Learning <u>Wins</u>.
+                    </h2>
+                    <p class="body-text animate-in delay-3" style="color:rgba(255,255,255,0.85);max-width:650px;margin:0 auto clamp(20px,3vw,40px);">
+                        The data is loud and clear. Hybrid education delivers the best outcomes across every metric.
                     </p>
                 </div>
                 <div class="grid-3 animate-in delay-4">
                     <div style="background:rgba(255,255,255,0.12);border-radius:16px;padding:clamp(16px,2vw,30px);backdrop-filter:blur(10px);">
-                        <span style="font-size:clamp(24px,3vw,40px);">🚨</span>
-                        <h3 style="color:white;font-size:clamp(15px,1.6vw,20px);margin:10px 0 6px;">Limit Alerts</h3>
+                        <span style="font-size:clamp(24px,3vw,40px);">🧠</span>
+                        <h3 style="color:white;font-size:clamp(15px,1.6vw,20px);margin:10px 0 6px;">Better Understanding</h3>
                         <p style="color:rgba(255,255,255,0.7);font-size:clamp(11px,1vw,14px);line-height:1.6;">
-                            "₹1,200 of ₹1,300 daily limit used. Think twice!"
+                            Concepts taught in class, reinforced online
                         </p>
                     </div>
                     <div style="background:rgba(255,255,255,0.12);border-radius:16px;padding:clamp(16px,2vw,30px);backdrop-filter:blur(10px);">
-                        <span style="font-size:clamp(24px,3vw,40px);">💡</span>
-                        <h3 style="color:white;font-size:clamp(15px,1.6vw,20px);margin:10px 0 6px;">Smart Nudges</h3>
+                        <span style="font-size:clamp(24px,3vw,40px);">⚡</span>
+                        <h3 style="color:white;font-size:clamp(15px,1.6vw,20px);margin:10px 0 6px;">Higher Engagement</h3>
                         <p style="color:rgba(255,255,255,0.7);font-size:clamp(11px,1vw,14px);line-height:1.6;">
-                            "₹500 saved today = ₹560 in 1 year at 12%. Start SIP?"
+                            Variety keeps students attentive and motivated
                         </p>
                     </div>
                     <div style="background:rgba(255,255,255,0.12);border-radius:16px;padding:clamp(16px,2vw,30px);backdrop-filter:blur(10px);">
-                        <span style="font-size:clamp(24px,3vw,40px);">🏆</span>
-                        <h3 style="color:white;font-size:clamp(15px,1.6vw,20px);margin:10px 0 6px;">Achievements</h3>
+                        <span style="font-size:clamp(24px,3vw,40px);">🚀</span>
+                        <h3 style="color:white;font-size:clamp(15px,1.6vw,20px);margin:10px 0 6px;">Improved Performance</h3>
                         <p style="color:rgba(255,255,255,0.7);font-size:clamp(11px,1vw,14px);line-height:1.6;">
-                            "7-day streak! You're in the top 10% of savers!"
+                            Grades shifted from 60-70% to <strong>above 70%</strong>
                         </p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- SLIDE 9: More Features -->
-        <div class="slide slide-9" data-slide="8">
-            <span class="slide-number dark-text">09 / 19</span>
+        <!-- SLIDE 12: Discussion / Discipline Variation -->
+        <div class="slide slide-12" data-slide="11">
+            <span class="slide-number dark-text">12 / 16</span>
             <div class="slide-content">
                 <div style="text-align:center;margin-bottom:clamp(16px,3vw,40px);">
-                    <span class="tag tag-outline-dark animate-in delay-1">And There's More</span>
+                    <span class="tag tag-outline-dark animate-in delay-1">Discussion</span>
                     <h2 class="large-title dark-text animate-in delay-2">
-                        Features That <span class="gradient-text">Blow Minds.</span>
+                        It Varies By <span class="accent-text">Discipline.</span>
                     </h2>
+                    <p class="body-text dark-text animate-in delay-3" style="max-width:600px;margin:0 auto;">
+                        Not all subjects benefit equally from each method.
+                    </p>
                 </div>
-                <div class="grid-4 animate-in delay-3">
+                <div class="grid-4 animate-in delay-4">
                     <div class="feature-card feature-card-light">
-                        <div class="feature-icon" style="background:rgba(255,107,53,0.1);">🤖</div>
-                        <div class="feature-title dark-text">AI Chat Bot</div>
-                        <div class="feature-desc dark-text">"How much on food this week?"</div>
+                        <div class="feature-icon" style="background:rgba(255,107,53,0.1);">⚙️</div>
+                        <div class="feature-title dark-text">Engineering</div>
+                        <div class="feature-desc dark-text">Highly comfortable with online digital tools and resources</div>
                     </div>
                     <div class="feature-card feature-card-light">
-                        <div class="feature-icon" style="background:rgba(123,97,255,0.1);">👨‍👩‍👧‍👦</div>
-                        <div class="feature-title dark-text">Family Mode</div>
-                        <div class="feature-desc dark-text">Manage family spending together</div>
+                        <div class="feature-icon" style="background:rgba(255,59,59,0.1);">⚕️</div>
+                        <div class="feature-title dark-text">Health Sciences</div>
+                        <div class="feature-desc dark-text">Need hands-on, in-person practice — classroom essential</div>
                     </div>
                     <div class="feature-card feature-card-light">
-                        <div class="feature-icon" style="background:rgba(0,212,170,0.1);">🎯</div>
-                        <div class="feature-title dark-text">Saving Goals</div>
-                        <div class="feature-desc dark-text">Visual goal tracking</div>
+                        <div class="feature-icon" style="background:rgba(123,97,255,0.1);">📖</div>
+                        <div class="feature-title dark-text">Education</div>
+                        <div class="feature-desc dark-text">Value peer discussion and classroom dynamics highly</div>
                     </div>
                     <div class="feature-card feature-card-light">
-                        <div class="feature-icon" style="background:rgba(255,59,59,0.1);">📍</div>
-                        <div class="feature-title dark-text">Location Alerts</div>
-                        <div class="feature-desc dark-text">"Near mall. 80% budget used"</div>
+                        <div class="feature-icon" style="background:rgba(0,212,170,0.1);">⚖️</div>
+                        <div class="feature-title dark-text">Law</div>
+                        <div class="feature-desc dark-text">Debate and Socratic dialogue requires face-to-face</div>
                     </div>
-                    <div class="feature-card feature-card-light">
-                        <div class="feature-icon" style="background:rgba(255,107,53,0.1);">📸</div>
-                        <div class="feature-title dark-text">Bill Scanner</div>
-                        <div class="feature-desc dark-text">Track cash spending too</div>
-                    </div>
-                    <div class="feature-card feature-card-light">
-                        <div class="feature-icon" style="background:rgba(123,97,255,0.1);">🔔</div>
-                        <div class="feature-title dark-text">Smart Reminders</div>
-                        <div class="feature-desc dark-text">Bills, EMIs, subscriptions</div>
-                    </div>
-                    <div class="feature-card feature-card-light">
-                        <div class="feature-icon" style="background:rgba(0,212,170,0.1);">📉</div>
-                        <div class="feature-title dark-text">Expense Predictor</div>
-                        <div class="feature-desc dark-text">AI predicts month-end balance</div>
-                    </div>
-                    <div class="feature-card feature-card-light">
-                        <div class="feature-icon" style="background:rgba(255,59,59,0.1);">🏅</div>
-                        <div class="feature-title dark-text">Leaderboard</div>
-                        <div class="feature-desc dark-text">Compete with friends</div>
+                </div>
+                <div class="animate-in delay-6" style="margin-top:clamp(20px,3vw,40px);max-width:700px;margin-left:auto;margin-right:auto;">
+                    <div class="highlight-box" style="background:rgba(255,107,53,0.08);">
+                        <p class="dark-text" style="font-size:clamp(12px,1.2vw,15px);">
+                            <strong>Insight:</strong> Curriculum designers must tailor the blend ratio per discipline — there's no one-size-fits-all formula.
+                        </p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- SLIDE 10: How It Works -->
-        <div class="slide slide-10" data-slide="9">
-            <div class="blob" style="width:min(400px,50vw);height:min(400px,50vw);background:var(--accent2);bottom:-10%;left:10%;"></div>
-            <span class="slide-number light-text">10 / 19</span>
-            <div class="slide-content" style="text-align:center;">
-                <span class="tag tag-outline-light animate-in delay-1">How It Works</span>
-                <h2 class="large-title light-text animate-in delay-2" style="margin-bottom:clamp(24px,4vw,50px);">
-                    Simple. <span class="accent2-text">Powerful.</span> Automatic.
-                </h2>
-                <div class="grid-4 animate-in delay-3">
-                    <div style="text-align:center;">
-                        <div class="float-anim" style="width:clamp(50px,6vw,80px);height:clamp(50px,6vw,80px);border-radius:50%;background:rgba(255,107,53,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:clamp(20px,2.5vw,32px);">1️⃣</div>
-                        <h3 class="light-text" style="font-size:clamp(13px,1.4vw,18px);margin-bottom:6px;">Connect UPI</h3>
-                        <p class="small-text light-text">Link your UPI IDs securely</p>
-                    </div>
-                    <div style="text-align:center;">
-                        <div class="float-anim" style="width:clamp(50px,6vw,80px);height:clamp(50px,6vw,80px);border-radius:50%;background:rgba(123,97,255,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:clamp(20px,2.5vw,32px);animation-delay:0.3s;">2️⃣</div>
-                        <h3 class="light-text" style="font-size:clamp(13px,1.4vw,18px);margin-bottom:6px;">Set Limits</h3>
-                        <p class="small-text light-text">Daily, weekly, monthly caps</p>
-                    </div>
-                    <div style="text-align:center;">
-                        <div class="float-anim" style="width:clamp(50px,6vw,80px);height:clamp(50px,6vw,80px);border-radius:50%;background:rgba(0,212,170,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:clamp(20px,2.5vw,32px);animation-delay:0.6s;">3️⃣</div>
-                        <h3 class="light-text" style="font-size:clamp(13px,1.4vw,18px);margin-bottom:6px;">Live Tracking</h3>
-                        <p class="small-text light-text">Auto-categorized real-time</p>
-                    </div>
-                    <div style="text-align:center;">
-                        <div class="float-anim" style="width:clamp(50px,6vw,80px);height:clamp(50px,6vw,80px);border-radius:50%;background:rgba(255,59,59,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:clamp(20px,2.5vw,32px);animation-delay:0.9s;">4️⃣</div>
-                        <h3 class="light-text" style="font-size:clamp(13px,1.4vw,18px);margin-bottom:6px;">Get Smarter</h3>
-                        <p class="small-text light-text">Reports + warnings + motivation</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- SLIDE 11: A Day With SpendWise (NEW) -->
-        <div class="slide slide-13" data-slide="10">
+        <!-- SLIDE 13: Recommendations -->
+        <div class="slide slide-13" data-slide="12">
             <div class="blob" style="width:min(350px,45vw);height:min(350px,45vw);background:var(--accent3);top:10%;right:-5%;"></div>
-            <span class="slide-number light-text">11 / 19</span>
+            <span class="slide-number light-text">13 / 16</span>
             <div class="slide-content">
                 <div class="grid-2">
                     <div>
-                        <span class="tag tag-outline-light animate-in delay-1">User Journey</span>
+                        <span class="tag tag-outline-light animate-in delay-1">Recommendations</span>
                         <h2 class="large-title light-text animate-in delay-2">
-                            A Day With <span class="accent3-text">SpendWise.</span>
+                            The Path <span class="accent3-text">Forward.</span>
                         </h2>
                         <div class="divider animate-in delay-3" style="background:var(--accent3);"></div>
                         <div class="timeline animate-in delay-4">
                             <div class="timeline-item">
-                                <h4>8:00 AM — Morning Brief</h4>
-                                <p>"Good morning! You have ₹1,300 to spend today. Yesterday you saved ₹200 🎉"</p>
+                                <h4>Blended Curriculum</h4>
+                                <p>Integrate quality online content with in-person sessions in every program</p>
                             </div>
                             <div class="timeline-item">
-                                <h4>12:30 PM — Lunch Alert</h4>
-                                <p>"₹350 spent at Zomato. ₹950 remaining. You usually spend ₹200 more by evening."</p>
+                                <h4>Faculty Development</h4>
+                                <p>Train teachers in digital pedagogy to enhance — not replace — classroom value</p>
                             </div>
                             <div class="timeline-item">
-                                <h4>5:00 PM — Warning</h4>
-                                <p>"⚠️ ₹1,100 spent. Only ₹200 left. Skip that coffee today?"</p>
+                                <h4>Digital Literacy</h4>
+                                <p>Support students with skills and tools to learn effectively online</p>
                             </div>
                             <div class="timeline-item">
-                                <h4>9:00 PM — Motivation</h4>
-                                <p>"You stayed within limit! 💪 ₹200 saved today = ₹6,000/month = ₹72,000/year!"</p>
+                                <h4>Equitable Access</h4>
+                                <p>Ensure all students have devices, internet, and infrastructure</p>
                             </div>
                             <div class="timeline-item" style="margin-bottom:0;">
-                                <h4>10:00 PM — Daily Report</h4>
-                                <p>"Full breakdown sent. Your score: 8.5/10. Streak: 4 days! 🔥"</p>
+                                <h4>Classroom for Core</h4>
+                                <p>Use in-person time for foundational concepts; online for revision & practice</p>
                             </div>
                         </div>
                     </div>
                     <div class="animate-scale delay-3" style="text-align:center;">
-                        <div class="phone-mockup">
-                            <div class="phone-notch" style="background:#1a1a1a;"></div>
-                            <div class="phone-screen">
-                                <div class="app-header light-text" style="opacity:0.5;">SpendWise · Today</div>
-                                <div style="text-align:center;padding:8px 0;">
-                                    <div style="font-family:'Space Grotesk';font-size:clamp(24px,3vw,32px);font-weight:700;color:var(--accent2);">₹200</div>
-                                    <div style="font-size:clamp(8px,0.8vw,10px);color:rgba(255,255,255,0.4);">saved today</div>
-                                </div>
-                                <div style="display:flex;justify-content:center;gap:6px;margin:8px 0;">
-                                    <div style="width:24px;height:24px;border-radius:50%;background:var(--accent2);font-size:10px;display:flex;align-items:center;justify-content:center;">🔥</div>
-                                    <div style="width:24px;height:24px;border-radius:50%;background:var(--accent2);font-size:10px;display:flex;align-items:center;justify-content:center;">🔥</div>
-                                    <div style="width:24px;height:24px;border-radius:50%;background:var(--accent2);font-size:10px;display:flex;align-items:center;justify-content:center;">🔥</div>
-                                    <div style="width:24px;height:24px;border-radius:50%;background:var(--accent2);font-size:10px;display:flex;align-items:center;justify-content:center;">🔥</div>
-                                    <div style="width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,0.1);font-size:10px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);">5</div>
-                                </div>
-                                <div style="font-size:clamp(8px,0.8vw,10px);color:rgba(255,255,255,0.3);text-align:center;margin-bottom:10px;">4 day streak!</div>
-                                <div class="motivate-banner" style="font-size:clamp(8px,0.8vw,10px);">
-                                    💪 Keep going! 3 more days to unlock "Weekly Warrior" badge!
-                                </div>
-                                <div class="spend-item" style="color:white;">
-                                    <div style="display:flex;align-items:center;">
-                                        <div class="spend-icon" style="background:rgba(255,107,53,0.1);">🍕</div>
-                                        <div><div style="font-weight:600;font-size:clamp(9px,1vw,12px);">Lunch</div></div>
-                                    </div>
-                                    <div style="font-weight:700;color:var(--red);font-size:clamp(9px,1vw,12px);">-₹350</div>
-                                </div>
-                                <div class="spend-item" style="color:white;">
-                                    <div style="display:flex;align-items:center;">
-                                        <div class="spend-icon" style="background:rgba(123,97,255,0.1);">🚌</div>
-                                        <div><div style="font-weight:600;font-size:clamp(9px,1vw,12px);">Metro</div></div>
-                                    </div>
-                                    <div style="font-weight:700;color:var(--red);font-size:clamp(9px,1vw,12px);">-₹60</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- SLIDE 12: Competitor Comparison (NEW) -->
-        <div class="slide slide-14" data-slide="11">
-            <span class="slide-number dark-text">12 / 19</span>
-            <div class="slide-content">
-                <div style="text-align:center;margin-bottom:clamp(16px,3vw,40px);">
-                    <span class="tag tag-outline-dark animate-in delay-1">Why SpendWise Wins</span>
-                    <h2 class="large-title dark-text animate-in delay-2">
-                        Others Track. We <span class="accent-text">Transform.</span>
-                    </h2>
-                </div>
-                <div class="animate-in delay-3" style="overflow-x:auto;">
-                    <table class="compare-table">
-                        <thead>
-                            <tr>
-                                <th class="dark-text">Feature</th>
-                                <th class="dark-text">Bank Apps</th>
-                                <th class="dark-text">Walnut/ET Money</th>
-                                <th class="dark-text highlight-col" style="color:var(--accent);">SpendWise ⭐</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="dark-text" style="font-weight:600;">Real-time Tracking</td>
-                                <td class="dark-text">Basic ⚪</td>
-                                <td class="dark-text">Yes ✅</td>
-                                <td class="dark-text highlight-col">Yes + AI Categories ✅✅</td>
-                            </tr>
-                            <tr>
-                                <td class="dark-text" style="font-weight:600;">Spending Limits</td>
-                                <td class="dark-text">No ❌</td>
-                                <td class="dark-text">Basic ⚪</td>
-                                <td class="dark-text highlight-col">Daily/Weekly/Monthly ✅✅</td>
-                            </tr>
-                            <tr>
-                                <td class="dark-text" style="font-weight:600;">Smart Warnings</td>
-                                <td class="dark-text">No ❌</td>
-                                <td class="dark-text">No ❌</td>
-                                <td class="dark-text highlight-col">Yes + Context ✅✅</td>
-                            </tr>
-                            <tr>
-                                <td class="dark-text" style="font-weight:600;">Motivation System</td>
-                                <td class="dark-text">No ❌</td>
-                                <td class="dark-text">No ❌</td>
-                                <td class="dark-text highlight-col">AI-Powered ✅✅</td>
-                            </tr>
-                            <tr>
-                                <td class="dark-text" style="font-weight:600;">Daily Push Reports</td>
-                                <td class="dark-text">No ❌</td>
-                                <td class="dark-text">Weekly ⚪</td>
-                                <td class="dark-text highlight-col">Daily + Weekly + Monthly ✅✅</td>
-                            </tr>
-                            <tr>
-                                <td class="dark-text" style="font-weight:600;">Gamification</td>
-                                <td class="dark-text">No ❌</td>
-                                <td class="dark-text">No ❌</td>
-                                <td class="dark-text highlight-col">Streaks + Badges + Leaderboard ✅✅</td>
-                            </tr>
-                            <tr>
-                                <td class="dark-text" style="font-weight:600;">Behavioral Science</td>
-                                <td class="dark-text">No ❌</td>
-                                <td class="dark-text">No ❌</td>
-                                <td class="dark-text highlight-col">"Pain of Paying" Digital ✅✅</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <!-- SLIDE 13: Revenue Model (NEW) -->
-        <div class="slide slide-15" data-slide="12">
-            <div class="blob" style="width:min(400px,50vw);height:min(400px,50vw);background:var(--accent);bottom:-15%;right:-5%;"></div>
-            <span class="slide-number light-text">13 / 19</span>
-            <div class="slide-content" style="text-align:center;">
-                <span class="tag tag-outline-light animate-in delay-1">Business Model</span>
-                <h2 class="large-title light-text animate-in delay-2" style="margin-bottom:clamp(20px,3vw,40px);">
-                    How SpendWise <span class="accent-text">Makes Money.</span>
-                </h2>
-                <div class="grid-3 animate-in delay-3">
-                    <div class="revenue-card">
-                        <div class="revenue-icon">🆓</div>
-                        <div class="revenue-title">Freemium</div>
-                        <div class="revenue-desc">Basic tracking free forever. Pro features at ₹99/month — cheaper than one Zomato order.</div>
-                    </div>
-                    <div class="revenue-card">
-                        <div class="revenue-icon">🏦</div>
-                        <div class="revenue-title">Partner Banks</div>
-                        <div class="revenue-desc">Banks pay for financial literacy integration. Users get better savings products.</div>
-                    </div>
-                    <div class="revenue-card">
-                        <div class="revenue-icon">📊</div>
-                        <div class="revenue-title">Anonymized Insights</div>
-                        <div class="revenue-desc">Aggregated spending trends for businesses. Zero personal data shared. Ever.</div>
-                    </div>
-                    <div class="revenue-card">
-                        <div class="revenue-icon">💳</div>
-                        <div class="revenue-title">Smart Recommendations</div>
-                        <div class="revenue-desc">Suggest better credit cards, SIPs, and insurance based on spending patterns.</div>
-                    </div>
-                    <div class="revenue-card">
-                        <div class="revenue-icon">🎓</div>
-                        <div class="revenue-title">Financial Courses</div>
-                        <div class="revenue-desc">Micro-learning modules on budgeting, investing, and money management.</div>
-                    </div>
-                    <div class="revenue-card">
-                        <div class="revenue-icon">🤝</div>
-                        <div class="revenue-title">Enterprise B2B</div>
-                        <div class="revenue-desc">Companies offer SpendWise Pro as employee benefit for financial wellness.</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- SLIDE 14: Why People Will Buy This -->
-        <div class="slide slide-11" data-slide="13">
-            <span class="slide-number" style="color:rgba(255,255,255,0.7);">14 / 19</span>
-            <div class="slide-content">
-                <div style="text-align:center;margin-bottom:clamp(16px,3vw,40px);">
-                    <span class="tag animate-in delay-1" style="background:rgba(255,255,255,0.2);color:white;">Market Potential</span>
-                    <h2 class="large-title animate-in delay-2" style="color:white;margin-bottom:12px;">
-                        Why This Will Go <u>Viral</u>.
-                    </h2>
-                </div>
-                <div class="grid-2" style="gap:clamp(20px,3vw,40px);">
-                    <div class="animate-left delay-3">
-                        <div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:clamp(16px,2vw,30px);margin-bottom:clamp(10px,1.5vw,20px);backdrop-filter:blur(10px);">
-                            <h3 style="color:white;font-size:clamp(16px,1.8vw,24px);margin-bottom:8px;">🇮🇳 300M+ UPI Users</h3>
-                            <p style="color:rgba(255,255,255,0.8);font-size:clamp(12px,1.1vw,15px);line-height:1.6;">
-                                Every single one needs spending awareness. That's our market.
+                        <div class="stat-card">
+                            <span class="emoji-large">🎓</span>
+                            <h3 class="light-text" style="font-size:clamp(16px,1.8vw,22px);margin-bottom:12px;">The Ideal Model</h3>
+                            <p class="small-text light-text" style="line-height:1.7;opacity:0.8;">
+                                <strong style="color:var(--accent);">Classroom</strong> for core concepts<br>
+                                <strong style="color:var(--accent2);">Online</strong> for revision & practice<br>
+                                <strong style="color:var(--accent3);">Together</strong> for the win
                             </p>
-                        </div>
-                        <div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:clamp(16px,2vw,30px);margin-bottom:clamp(10px,1.5vw,20px);backdrop-filter:blur(10px);">
-                            <h3 style="color:white;font-size:clamp(16px,1.8vw,24px);margin-bottom:8px;">📱 Shareable Reports</h3>
-                            <p style="color:rgba(255,255,255,0.8);font-size:clamp(12px,1.1vw,15px);line-height:1.6;">
-                                Savings streaks on Instagram & WhatsApp. Free organic growth.
-                            </p>
-                        </div>
-                        <div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:clamp(16px,2vw,30px);backdrop-filter:blur(10px);">
-                            <h3 style="color:white;font-size:clamp(16px,1.8vw,24px);margin-bottom:8px;">🏆 Gamification Hook</h3>
-                            <p style="color:rgba(255,255,255,0.8);font-size:clamp(12px,1.1vw,15px);line-height:1.6;">
-                                Same dopamine that made you overspend, now makes you save.
+                            <div style="height:1px;background:rgba(255,255,255,0.1);margin:16px 0;"></div>
+                            <p class="small-text light-text" style="opacity:0.6;">
+                                Adaptive · Student-centered · Outcome-driven
                             </p>
                         </div>
                     </div>
-                    <div class="animate-right delay-4">
-                        <div style="background:rgba(0,0,0,0.2);border-radius:16px;padding:clamp(20px,3vw,40px);text-align:center;backdrop-filter:blur(10px);">
-                            <div style="font-size:clamp(32px,4vw,60px);margin-bottom:12px;">🚀</div>
-                            <h3 style="color:white;font-size:clamp(20px,2.5vw,32px);font-family:'Space Grotesk';margin-bottom:16px;">Growth Potential</h3>
-                            <div style="display:flex;flex-direction:column;gap:12px;">
-                                <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:clamp(10px,1.2vw,16px);">
-                                    <div style="font-family:'Space Grotesk';font-size:clamp(18px,2.2vw,28px);font-weight:700;color:white;">50M+</div>
-                                    <div style="font-size:clamp(9px,0.9vw,12px);color:rgba(255,255,255,0.5);">Year 1 Downloads</div>
-                                </div>
-                                <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:clamp(10px,1.2vw,16px);">
-                                    <div style="font-family:'Space Grotesk';font-size:clamp(18px,2.2vw,28px);font-weight:700;color:white;">₹5,000 Cr</div>
-                                    <div style="font-size:clamp(9px,0.9vw,12px);color:rgba(255,255,255,0.5);">Money Saved by Users</div>
-                                </div>
-                                <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:clamp(10px,1.2vw,16px);">
-                                    <div style="font-family:'Space Grotesk';font-size:clamp(18px,2.2vw,28px);font-weight:700;color:white;">Gen Z + Millennials</div>
-                                    <div style="font-size:clamp(9px,0.9vw,12px);color:rgba(255,255,255,0.5);">Primary Target</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- SLIDE 15: Impact Stories -->
-        <div class="slide slide-12" data-slide="14">
-            <span class="slide-number dark-text">15 / 19</span>
-            <div class="slide-content" style="text-align:center;">
-                <span class="tag tag-outline-dark animate-in delay-1">Real Impact</span>
-                <h2 class="large-title dark-text animate-in delay-2" style="margin-bottom:12px;">
-                    How It <span class="gradient-text">Changes Lives.</span>
-                </h2>
-                <p class="body-text dark-text animate-in delay-3" style="max-width:600px;margin:0 auto clamp(20px,3vw,40px);">
-                    This isn't just an app. It's a behavioral revolution.
-                </p>
-                <div class="grid-3 animate-in delay-4">
-                    <div class="feature-card feature-card-light" style="text-align:left;">
-                        <span style="font-size:clamp(24px,3vw,40px);display:block;margin-bottom:12px;">👨‍🎓</span>
-                        <h3 class="dark-text" style="font-size:clamp(16px,1.6vw,20px);margin-bottom:6px;">College Student</h3>
-                        <p class="dark-text" style="font-size:clamp(11px,1vw,14px);opacity:0.7;line-height:1.6;">
-                            "₹800/day on random stuff → saved ₹12K/month. That's my laptop fund."
-                        </p>
-                    </div>
-                    <div class="feature-card feature-card-light" style="text-align:left;">
-                        <span style="font-size:clamp(24px,3vw,40px);display:block;margin-bottom:12px;">👩‍💼</span>
-                        <h3 class="dark-text" style="font-size:clamp(16px,1.6vw,20px);margin-bottom:6px;">Working Pro</h3>
-                        <p class="dark-text" style="font-size:clamp(11px,1vw,14px);opacity:0.7;line-height:1.6;">
-                            "₹60K salary, always broke. Found ₹22K going to junk. Now investing ₹15K/month."
-                        </p>
-                    </div>
-                    <div class="feature-card feature-card-light" style="text-align:left;">
-                        <span style="font-size:clamp(24px,3vw,40px);display:block;margin-bottom:12px;">👨‍👩‍👧</span>
-                        <h3 class="dark-text" style="font-size:clamp(16px,1.6vw,20px);margin-bottom:6px;">Family</h3>
-                        <p class="dark-text" style="font-size:clamp(11px,1vw,14px);opacity:0.7;line-height:1.6;">
-                            "₹45K/month on things we didn't need. Now saving for family vacations."
-                        </p>
-                    </div>
-                </div>
-                <div class="animate-in delay-5" style="margin-top:clamp(16px,3vw,40px);">
-                    <div style="max-width:600px;margin:0 auto;text-align:left;background:rgba(0,212,170,0.06);border:1px solid rgba(0,212,170,0.2);border-left:3px solid var(--accent2);border-radius:12px;padding:clamp(12px,1.5vw,20px) clamp(14px,1.8vw,24px);">
-                        <p class="dark-text" style="font-size:clamp(13px,1.2vw,16px);">
-                            <strong>Bottom line:</strong> Indians can collectively save <span class="accent2-text" style="font-weight:800;">₹50,000+ Crore annually</span> with spending awareness.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- SLIDE 16: Roadmap (NEW) -->
-        <div class="slide slide-16" data-slide="15">
-            <span class="slide-number" style="color:rgba(255,255,255,0.7);">16 / 19</span>
-            <div class="slide-content" style="text-align:center;">
-                <span class="tag animate-in delay-1" style="background:rgba(255,255,255,0.2);color:white;">The Roadmap</span>
-                <h2 class="large-title animate-in delay-2" style="color:white;margin-bottom:clamp(20px,3vw,40px);">
-                    From Idea to <u>Revolution</u>.
-                </h2>
-                <div class="grid-4 animate-in delay-3">
-                    <div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:clamp(16px,2vw,28px);backdrop-filter:blur(10px);text-align:center;">
-                        <div style="font-size:clamp(20px,2.5vw,36px);margin-bottom:8px;">🏗️</div>
-                        <h3 style="color:white;font-size:clamp(14px,1.4vw,18px);margin-bottom:6px;">Q1: Build</h3>
-                        <p style="color:rgba(255,255,255,0.6);font-size:clamp(10px,1vw,13px);line-height:1.5;">Core app + UPI integration + basic tracking & limits</p>
-                    </div>
-                    <div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:clamp(16px,2vw,28px);backdrop-filter:blur(10px);text-align:center;">
-                        <div style="font-size:clamp(20px,2.5vw,36px);margin-bottom:8px;">🚀</div>
-                        <h3 style="color:white;font-size:clamp(14px,1.4vw,18px);margin-bottom:6px;">Q2: Launch</h3>
-                        <p style="color:rgba(255,255,255,0.6);font-size:clamp(10px,1vw,13px);line-height:1.5;">Beta launch + AI reports + gamification + 10K users</p>
-                    </div>
-                    <div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:clamp(16px,2vw,28px);backdrop-filter:blur(10px);text-align:center;">
-                        <div style="font-size:clamp(20px,2.5vw,36px);margin-bottom:8px;">📈</div>
-                        <h3 style="color:white;font-size:clamp(14px,1.4vw,18px);margin-bottom:6px;">Q3: Scale</h3>
-                        <p style="color:rgba(255,255,255,0.6);font-size:clamp(10px,1vw,13px);line-height:1.5;">Viral features + social sharing + family mode + 1M users</p>
-                    </div>
-                    <div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:clamp(16px,2vw,28px);backdrop-filter:blur(10px);text-align:center;">
-                        <div style="font-size:clamp(20px,2.5vw,36px);margin-bottom:8px;">🌍</div>
-                        <h3 style="color:white;font-size:clamp(14px,1.4vw,18px);margin-bottom:6px;">Q4: Dominate</h3>
-                        <p style="color:rgba(255,255,255,0.6);font-size:clamp(10px,1vw,13px);line-height:1.5;">Bank partnerships + B2B + international expansion</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- SLIDE 17: The Vision (NEW) -->
-        <div class="slide slide-17" data-slide="16">
-            <div class="blob" style="width:min(500px,60vw);height:min(500px,60vw);background:var(--accent2);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
-            <span class="slide-number light-text">17 / 19</span>
-            <div class="slide-content" style="text-align:center;">
-                <span class="tag tag-outline-light animate-in delay-1">The Bigger Vision</span>
-                <h1 class="mega-title light-text animate-in delay-2" style="margin-bottom:20px;">
-                    Not Just An App.<br>A <span class="accent2-text">Movement</span>.
-                </h1>
-                <p class="body-text light-text animate-in delay-3" style="max-width:700px;margin:0 auto 24px;">
-                    Imagine a generation that grows up financially aware. Where saving is cool. Where spending wisely is a flex. 
-                    Where no one wonders <em>"where did my salary go?"</em>
-                </p>
-                <div class="grid-3 animate-in delay-4" style="max-width:800px;margin:0 auto;">
-                    <div class="stat-card">
-                        <span style="font-size:clamp(28px,3.5vw,48px);">🧠</span>
-                        <h3 class="light-text" style="font-size:clamp(14px,1.4vw,18px);margin-top:8px;">Financial Literacy</h3>
-                        <p class="small-text light-text">Making money education automatic</p>
-                    </div>
-                    <div class="stat-card">
-                        <span style="font-size:clamp(28px,3.5vw,48px);">💚</span>
-                        <h3 class="light-text" style="font-size:clamp(14px,1.4vw,18px);margin-top:8px;">Mental Peace</h3>
-                        <p class="small-text light-text">No more month-end anxiety</p>
-                    </div>
-                    <div class="stat-card">
-                        <span style="font-size:clamp(28px,3.5vw,48px);">🇮🇳</span>
-                        <h3 class="light-text" style="font-size:clamp(14px,1.4vw,18px);margin-top:8px;">Stronger Economy</h3>
-                        <p class="small-text light-text">More savings = more investments = growth</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- SLIDE 18: Conclusion -->
-        <div class="slide slide-18" data-slide="17">
+        <!-- SLIDE 14: Conclusion -->
+        <div class="slide slide-14" data-slide="13">
             <div class="blob" style="width:min(500px,60vw);height:min(500px,60vw);background:var(--accent);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
             <div class="blob" style="width:min(300px,40vw);height:min(300px,40vw);background:var(--accent3);top:20%;right:10%;"></div>
-            <span class="slide-number light-text">18 / 19</span>
+            <span class="slide-number light-text">14 / 16</span>
             <div class="slide-content" style="text-align:center;">
                 <span class="tag tag-outline-light animate-in delay-1">Conclusion</span>
                 <h1 class="mega-title light-text animate-in delay-2" style="margin-bottom:20px;">
-                    This <span class="accent-text">Must</span> Become Real.
+                    Both. <span class="accent-text">Not Either.</span>
                 </h1>
                 <p class="body-text light-text animate-in delay-3" style="max-width:700px;margin:0 auto 24px;">
-                    UPI changed how India pays. SpendWise will change how India <strong>thinks about paying</strong>. 
-                    It's about <em>conscious</em> spending. When you know where every rupee goes, you own your future.
+                    The future of higher education does not lie in choosing between online and classroom — but in <strong>thoughtfully integrating both</strong> to create adaptive, student-centered learning ecosystems.
                 </p>
-                <div class="animate-in delay-4" style="max-width:700px;margin:0 auto;">
-                    <div style="display:flex;gap:clamp(8px,1.2vw,16px);justify-content:center;flex-wrap:wrap;margin-bottom:24px;">
-                        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:clamp(10px,1.2vw,16px) clamp(14px,1.8vw,24px);">
-                            <span style="font-size:clamp(16px,2vw,24px);">✅</span>
-                            <p class="light-text" style="font-size:clamp(10px,1vw,13px);margin-top:4px;">Solves real problem</p>
-                        </div>
-                        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:clamp(10px,1.2vw,16px) clamp(14px,1.8vw,24px);">
-                            <span style="font-size:clamp(16px,2vw,24px);">✅</span>
-                            <p class="light-text" style="font-size:clamp(10px,1vw,13px);margin-top:4px;">300M+ users</p>
-                        </div>
-                        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:clamp(10px,1.2vw,16px) clamp(14px,1.8vw,24px);">
-                            <span style="font-size:clamp(16px,2vw,24px);">✅</span>
-                            <p class="light-text" style="font-size:clamp(10px,1vw,13px);margin-top:4px;">Science backed</p>
-                        </div>
-                        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:clamp(10px,1.2vw,16px) clamp(14px,1.8vw,24px);">
-                            <span style="font-size:clamp(16px,2vw,24px);">✅</span>
-                            <p class="light-text" style="font-size:clamp(10px,1vw,13px);margin-top:4px;">Viral potential</p>
-                        </div>
-                        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:clamp(10px,1.2vw,16px) clamp(14px,1.8vw,24px);">
-                            <span style="font-size:clamp(16px,2vw,24px);">✅</span>
-                            <p class="light-text" style="font-size:clamp(10px,1vw,13px);margin-top:4px;">Changes lives</p>
-                        </div>
+                <div class="impact-row animate-in delay-4" style="justify-content:center;max-width:800px;margin:0 auto;">
+                    <div class="impact-item">
+                        <div class="impact-number accent-text">74%</div>
+                        <div class="impact-label light-text">Prefer Blended Approach</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-number accent2-text">+10%</div>
+                        <div class="impact-label light-text">Avg Grade Improvement</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-number accent3-text">3</div>
+                        <div class="impact-label light-text">Dimensions Validated</div>
                     </div>
                 </div>
-                <div class="animate-in delay-5">
-                    <p class="light-text" style="font-size:clamp(18px,2.5vw,28px);font-family:'Space Grotesk';font-weight:700;letter-spacing:-1px;">
-                        <span class="accent-text">"</span>Best time to save was yesterday.<br>Second best is <span class="accent2-text">now</span>.<span class="accent-text">"</span>
+                <div class="animate-in delay-5" style="margin-top:24px;">
+                    <p class="light-text" style="font-size:clamp(16px,2vw,24px);font-family:'Space Grotesk';font-weight:600;">
+                        <span class="accent-text">"</span>The classroom teaches. The internet reinforces.<br>Together, they <span class="accent2-text">transform.</span><span class="accent-text">"</span>
                     </p>
                 </div>
             </div>
         </div>
 
-        <!-- SLIDE 19: Team -->
-        <div class="slide slide-19" data-slide="18">
+        <!-- SLIDE 15: References -->
+        <div class="slide slide-15" data-slide="14">
+            <span class="slide-number" style="color:rgba(255,255,255,0.7);">15 / 16</span>
+            <div class="slide-content">
+                <div style="text-align:center;margin-bottom:clamp(16px,3vw,40px);">
+                    <span class="tag animate-in delay-1" style="background:rgba(255,255,255,0.2);color:white;">References</span>
+                    <h2 class="large-title animate-in delay-2" style="color:white;">
+                        Built on <u>Solid Research</u>.
+                    </h2>
+                </div>
+                <div class="animate-in delay-3" style="max-width:900px;margin:0 auto;">
+                    <div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:clamp(16px,2.5vw,28px);backdrop-filter:blur(10px);">
+                        <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:clamp(8px,1.2vw,14px);">
+                            <li style="color:rgba(255,255,255,0.9);font-size:clamp(11px,1.1vw,14px);padding-left:24px;position:relative;line-height:1.6;">
+                                <span style="position:absolute;left:0;color:white;font-weight:600;">📚</span>
+                                Bernard et al. (2009) — Meta-analysis of distance education interaction treatments
+                            </li>
+                            <li style="color:rgba(255,255,255,0.9);font-size:clamp(11px,1.1vw,14px);padding-left:24px;position:relative;line-height:1.6;">
+                                <span style="position:absolute;left:0;color:white;font-weight:600;">📚</span>
+                                Garrison & Vaughan (2008) — Blended Learning in Higher Education
+                            </li>
+                            <li style="color:rgba(255,255,255,0.9);font-size:clamp(11px,1.1vw,14px);padding-left:24px;position:relative;line-height:1.6;">
+                                <span style="position:absolute;left:0;color:white;font-weight:600;">📚</span>
+                                Hrastinski (2019) — What do we mean by blended learning?
+                            </li>
+                            <li style="color:rgba(255,255,255,0.9);font-size:clamp(11px,1.1vw,14px);padding-left:24px;position:relative;line-height:1.6;">
+                                <span style="position:absolute;left:0;color:white;font-weight:600;">📚</span>
+                                Means et al. (2010) — Evaluation of evidence-based practices in online learning
+                            </li>
+                            <li style="color:rgba(255,255,255,0.9);font-size:clamp(11px,1.1vw,14px);padding-left:24px;position:relative;line-height:1.6;">
+                                <span style="position:absolute;left:0;color:white;font-weight:600;">📚</span>
+                                Mishra, Gupta & Shree (2020) — Online teaching during COVID-19 lockdown
+                            </li>
+                            <li style="color:rgba(255,255,255,0.9);font-size:clamp(11px,1.1vw,14px);padding-left:24px;position:relative;line-height:1.6;">
+                                <span style="position:absolute;left:0;color:white;font-weight:600;">📚</span>
+                                Singh, Steele & Singh (2021) — Hybrid & blended learning post-pandemic
+                            </li>
+                            <li style="color:rgba(255,255,255,0.9);font-size:clamp(11px,1.1vw,14px);padding-left:24px;position:relative;line-height:1.6;">
+                                <span style="position:absolute;left:0;color:white;font-weight:600;">📚</span>
+                                Allen & Seaman (2017) — Digital Learning Compass: Distance Education Report
+                            </li>
+                            <li style="color:rgba(255,255,255,0.9);font-size:clamp(11px,1.1vw,14px);padding-left:24px;position:relative;line-height:1.6;">
+                                <span style="position:absolute;left:0;color:white;font-weight:600;">📚</span>
+                                University Grants Commission (2020) — UGC Guidelines on Online Courses
+                            </li>
+                            <li style="color:rgba(255,255,255,0.9);font-size:clamp(11px,1.1vw,14px);padding-left:24px;position:relative;line-height:1.6;">
+                                <span style="position:absolute;left:0;color:white;font-weight:600;">📚</span>
+                                Zawacki-Richter et al. (2019) — AI in Higher Education research review
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 16: Team -->
+        <div class="slide slide-16" data-slide="15">
             <div class="blob" style="width:min(400px,50vw);height:min(400px,50vw);background:var(--accent);top:-10%;left:-10%;"></div>
             <div class="blob" style="width:min(300px,40vw);height:min(300px,40vw);background:var(--accent3);bottom:-10%;right:-5%;"></div>
             <div class="blob" style="width:min(250px,30vw);height:min(250px,30vw);background:var(--accent2);top:30%;right:20%;"></div>
-            <span class="slide-number light-text">19 / 19</span>
+            <span class="slide-number light-text">16 / 16</span>
             <div class="slide-content" style="text-align:center;">
                 <div class="animate-in delay-1">
-                    <p class="small-text light-text" style="letter-spacing:4px;text-transform:uppercase;margin-bottom:16px;">A Concept By</p>
+                    <p class="small-text light-text" style="letter-spacing:4px;text-transform:uppercase;margin-bottom:16px;">Research Group 2</p>
                 </div>
                 <h1 class="mega-title light-text animate-in delay-2" style="margin-bottom:clamp(24px,4vw,50px);">
-                    <span class="gradient-text">Made With ❤️</span>
+                    <span class="gradient-text">Thank You</span>
                 </h1>
                 <div class="team-grid animate-in delay-3">
                     <div class="team-member animate-scale delay-3">
-                        <div class="team-avatar" style="background:linear-gradient(135deg,#FF6B35,#ff8f65);">G</div>
-                        <div class="team-name">Gaurav Gang</div>
+                        <div class="team-avatar" style="background:linear-gradient(135deg,#FF6B35,#ff8f65);">K</div>
+                        <div class="team-name">Kartik</div>
                     </div>
                     <div class="team-member animate-scale delay-4">
-                        <div class="team-avatar" style="background:linear-gradient(135deg,#7B61FF,#a78bfa);">G</div>
-                        <div class="team-name">Gurnoor Singh</div>
+                        <div class="team-avatar" style="background:linear-gradient(135deg,#7B61FF,#a78bfa);">S</div>
+                        <div class="team-name">Sakshi</div>
                     </div>
                     <div class="team-member animate-scale delay-5">
                         <div class="team-avatar" style="background:linear-gradient(135deg,#00D4AA,#34d399);">K</div>
-                        <div class="team-name">Kartik</div>
+                        <div class="team-name">Karishma</div>
                     </div>
                     <div class="team-member animate-scale delay-6">
-                        <div class="team-avatar" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);">T</div>
-                        <div class="team-name">Tanvi</div>
+                        <div class="team-avatar" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);">G</div>
+                        <div class="team-name">Gourav</div>
+                    </div>
+                    <div class="team-member animate-scale delay-7">
+                        <div class="team-avatar" style="background:linear-gradient(135deg,#FF3B3B,#ff6b6b);">G</div>
+                        <div class="team-name">Gurnoor</div>
                     </div>
                 </div>
-                <div class="animate-in delay-7" style="margin-top:clamp(24px,4vw,50px);">
-                    <p class="light-text" style="font-size:clamp(11px,1.2vw,16px);opacity:0.3;font-family:'Space Grotesk';letter-spacing:2px;">
-                        SPENDWISE · DIGITAL WIREFRAMING · 2026
+                <div class="animate-in delay-8" style="margin-top:clamp(20px,3vw,40px);">
+                    <p class="light-text" style="font-size:clamp(11px,1.1vw,14px);opacity:0.5;line-height:1.7;">
+                        <strong>Corresponding Author:</strong> Dr. Jyoti Choudhary<br>
+                        Department of Engineering · SGT University, Gurgaon, Haryana, India
                     </p>
                 </div>
-                <div class="animate-in delay-8" style="margin-top:16px;">
-                    <p class="light-text" style="font-size:clamp(16px,2vw,24px);font-family:'Space Grotesk';font-weight:600;">
-                        Thank you. <span class="accent-text">Now go save some money.</span> 💰
+                <div class="animate-in delay-9" style="margin-top:20px;">
+                    <p class="light-text" style="font-size:clamp(14px,1.6vw,20px);font-family:'Space Grotesk';font-weight:600;">
+                        Questions? <span class="accent-text">Let's discuss.</span> 💬
                     </p>
                 </div>
             </div>
@@ -1982,7 +1582,6 @@
     </div>
 
     <script>
-        // Fix mobile viewport height
         function setVH() {
             let vh = window.innerHeight * 0.01;
             document.documentElement.style.setProperty('--vh', `${vh}px`);
@@ -1999,7 +1598,6 @@
         const progressBar = document.getElementById('progressBar');
         const scrollIndicator = document.getElementById('scrollIndicator');
 
-        // Create nav dots
         const navDotsContainer = document.getElementById('navDots');
         for (let i = 0; i < totalSlides; i++) {
             const dot = document.createElement('button');
@@ -2024,7 +1622,7 @@
             scrollIndicator.style.opacity = currentSlide === totalSlides - 1 ? '0' : '1';
         }
 
-        const lightSlides = [2, 5, 8, 11, 14];
+        const lightSlides = [2, 5, 8, 11];
 
         function updateNavDotsColor() {
             const isLight = lightSlides.includes(currentSlide);
@@ -2054,8 +1652,6 @@
             overlay.classList.remove('active');
             void overlay.offsetWidth;
             overlay.classList.add('active');
-
-            const prevIndex = currentSlide;
 
             setTimeout(() => {
                 slides.forEach((slide, i) => {
@@ -2087,7 +1683,6 @@
             if (currentSlide > 0) goToSlide(currentSlide - 1);
         }
 
-        // Wheel
         let lastWheelTime = 0;
         document.addEventListener('wheel', (e) => {
             e.preventDefault();
@@ -2098,7 +1693,6 @@
             else prevSlide();
         }, { passive: false });
 
-        // Keyboard
         document.addEventListener('keydown', (e) => {
             if (['ArrowDown', 'ArrowRight', ' ', 'PageDown'].includes(e.key)) {
                 e.preventDefault();
@@ -2115,7 +1709,6 @@
             }
         });
 
-        // Touch
         let touchStartY = 0;
         let touchStartX = 0;
         let touchStartTime = 0;
@@ -2141,7 +1734,6 @@
             }
         }, { passive: true });
 
-        // Animate chart bars
         const observer = new MutationObserver((mutations) => {
             mutations.forEach((mutation) => {
                 if (mutation.target.classList.contains('active')) {
@@ -2153,15 +1745,6 @@
                             setTimeout(() => { bar.style.height = height; }, 500);
                         });
                     });
-
-                    const fills = mutation.target.querySelectorAll('.spend-bar-fill');
-                    fills.forEach(fill => {
-                        const width = fill.style.width;
-                        fill.style.width = '0%';
-                        requestAnimationFrame(() => {
-                            setTimeout(() => { fill.style.width = width; }, 800);
-                        });
-                    });
                 }
             });
         });
@@ -2170,12 +1753,10 @@
             observer.observe(slide, { attributes: true, attributeFilter: ['class'] });
         });
 
-        // Init
         updateProgressBar();
         updateNavDotsColor();
         updateScrollIndicator();
 
-        // Add particles to slide 1
         (function createParticles() {
             const slide1 = document.querySelector('.slide-1');
             for (let i = 0; i < 20; i++) {
@@ -2195,8 +1776,7 @@
             }
         })();
 
-        // Keyboard shortcut hint
-        console.log('%c🎯 SpendWise Presentation', 'font-size:20px;font-weight:bold;color:#FF6B35;');
+        console.log('%c📚 Online vs Classroom Research Presentation', 'font-size:20px;font-weight:bold;color:#FF6B35;');
         console.log('%cUse ↑↓ arrows, scroll, or click dots to navigate', 'font-size:12px;color:#888;');
     </script>
 </body>
